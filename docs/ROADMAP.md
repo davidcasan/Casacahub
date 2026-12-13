@@ -1,0 +1,49 @@
+# CasacaHub — Roadmap
+
+Servidor: CASACASERVER (Windows, 192.168.0.95), serviços nativos (sem Docker).
+
+## Fase 0 — NetBird (manual, 5 min)
+- [ ] Painel NetBird: desativar "Peer login expiration" ou aumentar o prazo.
+- [ ] Ou registrar o celular com **setup key** (não expira).
+- Instalação do app NetBird no Android sempre exige confirmação do usuário.
+
+## Fase 1 — Proxy reverso (base de tudo)
+- [ ] Caddy como serviço do Windows, um endereço só: `/radarr`, `/sonarr`, `/prowlarr`, `/bazarr`, `/seerr`, `/jellyfin`, `/playarr`…
+- [ ] Configurar "URL Base" em cada *arr (Settings → General).
+- [ ] Remover/ajustar cabeçalhos `X-Frame-Options` / CSP para permitir iframe do hub.
+- Ver [infra/caddy/Caddyfile](../infra/caddy/Caddyfile).
+
+## Fase 2 — Backup, restauração e instalador
+1. Backup periódico (tarefa agendada): zips dos *arr, pasta de dados do Jellyfin, bancos SQLite, launchers.
+2. Reinstalar (winget/choco/releases oficiais), registrar serviços/tarefas, portas, firewall.
+3. Restaurar configuração.
+4. **Religar integrações via API** (Prowlarr → Radarr/Sonarr, Seerr → Jellyfin/*arr).
+
+Guardar no repositório (pasta `server-config/`):
+- `*-start.cmd/.vbs` de cada serviço (portas, pastas, versão do Node)
+- `Seerr-build.ps1`
+- entradas de inicialização (HKCU Run), tarefas agendadas, regras de firewall
+- `package.json` + `iniciar.vbs` do EmulatorJS-Netplay → mover para o repo do Playarr
+
+Manifesto único dos serviços: [installer/services.json](../installer/services.json).
+
+## Fase 3 — Hub web próprio
+- Widgets via API: busca global, fila de downloads, adicionados recentemente, pedidos, legendas faltando.
+- Interface completa de cada serviço em iframe via proxy (uso avançado).
+- APIs a conferir: Aurral, Novelarr.
+- Referências/base: Homarr, Homepage, Organizr.
+
+## Fase 4 — App Android (PWA + Capacitor)
+- PWA instalável + APK via Capacitor.
+- Ao assistir, abrir o app oficial do Jellyfin por deep link.
+
+## Transversal — Modo offline
+A UI, os players de mídia e os leitores de livros/HQ precisam funcionar **sem internet** para conteúdo já baixado:
+- Service Worker com cache do app shell (UI abre offline).
+- Downloads guardados no aparelho (IndexedDB/OPFS no PWA; Filesystem do Capacitor no APK).
+- Catálogo local do que foi baixado + progresso de leitura/reprodução, sincronizado quando voltar a conexão.
+- Leitores embutidos: EPUB (epub.js/foliate-js), CBZ/CBR (HQ), PDF (pdf.js); player de áudio/vídeo HTML5 para arquivos locais.
+
+## Transversal — Verificação de atualizações
+- Tarefa agendada diária: consulta releases/tags/branches dos projetos originais (GitHub API) e compara com a versão instalada.
+- Avisa o admin (widget no hub + notificação). Ver [scripts/check-updates.ps1](../scripts/check-updates.ps1).

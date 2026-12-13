@@ -1,0 +1,19 @@
+{
+  "server": { "host": "192.168.0.95", "appsDir": "C:\\Users\\Casaca Server\\Apps" },
+  "services": [
+    { "name": "Radarr",      "port": 7878, "base": "/radarr",   "repo": "Radarr/Radarr",           "api": "/api/v3", "autoUpdate": true },
+    { "name": "Sonarr",      "port": 8989, "base": "/sonarr",   "repo": "Sonarr/Sonarr",           "api": "/api/v3", "autoUpdate": true },
+    { "name": "Prowlarr",    "port": 9696, "base": "/prowlarr", "repo": "Prowlarr/Prowlarr",       "api": "/api/v1", "autoUpdate": true },
+    { "name": "Bazarr",      "port": 6767, "base": "/bazarr",   "repo": "morpheus65535/bazarr",    "api": "/api" },
+    { "name": "Seerr",       "port": 5055, "base": "/seerr",    "repo": "seerr-team/seerr",        "api": "/api/v1" },
+    { "name": "Jellyfin",    "port": 8096, "base": "/jellyfin", "repo": "jellyfin/jellyfin" },
+    { "name": "qBittorrent", "port": 8080, "base": "/qbit",     "repo": "qbittorrent/qBittorrent", "versionSource": "tags" },
+    { "name": "FlareSolverr","port": 8191,                      "repo": "FlareSolverr/FlareSolverr" },
+    { "name": "Mylar3",      "base": "/mylar",                  "repo": "mylar3/mylar3" },
+    { "name": "slskd",       "base": "/slskd",                  "repo": "slskd/slskd" },
+    { "name": "Aurral",      "base": "/aurral",                 "repo": "TODO", "note": "package.json sempre diz 2.0.0; versão real em release-notes/ ou tag" },
+    { "name": "Novelarr",    "base": "/novelarr",               "repo": "TODO", "dir": "C:\\CASACASERVER\\Novelarr" },
+    { "name": "EmulatorJS-Netplay",                             "repo": "EmulatorJS/EmulatorJS-Netplay", "versionSource": "branch" },
+    { "name": "Playarr",     "port": 8790, "base": "/playarr",  "repo": "davidcasan/Playarr" }
+  ]
+}
