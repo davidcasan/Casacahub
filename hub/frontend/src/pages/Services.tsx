@@ -1,16 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
-import clsx from 'clsx'
 import { ArrowLeft, ExternalLink, Maximize } from 'lucide-react'
 import { useRef } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { api, embedUrl, inHub, serviceUrl, type Service } from '../api'
-import { Card, Section } from '../components/ui'
-
-const GROUPS: [Service['group'], string][] = [
-  ['media', 'Assistir e ouvir'],
-  ['play', 'Jogos e leitura'],
-  ['admin', 'Administração'],
-]
+import { api, embedUrl, serviceUrl, type Service } from '../api'
+import { ServiceGrid } from '../components/ServiceGrid'
 
 export default function Services() {
   const { id } = useParams()
@@ -19,33 +12,7 @@ export default function Services() {
 
   if (open) return <Embedded s={open} />
 
-  return (
-    <div className="space-y-8">
-      {GROUPS.map(([g, title]) => {
-        const items = q.data?.filter((s) => s.group === g) ?? []
-        if (!items.length) return null
-        return (
-          <Section key={g} title={title}>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {items.map((s) => {
-                const body = (
-                  <Card className="h-full p-4 transition hover:border-brand-500">
-                    <div className="flex items-center gap-2">
-                      <span className={clsx('size-2 rounded-full', s.up ? 'bg-emerald-400' : 'bg-red-400')} />
-                      <span className="font-medium">{s.name}</span>
-                    </div>
-                    <p className="mt-1 text-xs text-slate-500">{s.desc}</p>
-                    {s.updateAvailable && <p className="mt-2 text-xs text-amber-300">Atualização: {s.latest}</p>}
-                  </Card>
-                )
-                return <Link key={s.id} to={inHub(s.id)}>{body}</Link>
-              })}
-            </div>
-          </Section>
-        )
-      })}
-    </div>
-  )
+  return <ServiceGrid />
 }
 
 // Todo serviço abre dentro do hub, abaixo do menu fixo. Tela cheia só quando pedida

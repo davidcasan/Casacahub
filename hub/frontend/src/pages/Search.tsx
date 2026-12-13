@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Search as SearchIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { api, jellyfinItemUrl, tmdbImg, type JfItem, type SearchHit, type Season } from '../api'
+import { Link, useSearchParams } from 'react-router-dom'
+import { api, inHub, jellyfinItemUrl, tmdbImg, type JfItem, type SearchHit, type Season } from '../api'
 import { Sheet } from '../components/Sheet'
 import { Empty, Pill, Poster, Section } from '../components/ui'
 
@@ -15,7 +16,9 @@ function useDebounced<T>(v: T, ms = 350) {
 }
 
 export default function SearchPage() {
-  const [text, setText] = useState('')
+  const [params, setParams] = useSearchParams()
+  const [text, setText] = useState(() => params.get('q') ?? '')
+  useEffect(() => setText(params.get('q') ?? ''), [params])
   const q = useDebounced(text.trim())
   const lib = useQuery({ queryKey: ['jfsearch', q], queryFn: () => api<JfItem[]>(`/jellyfin/search?q=${encodeURIComponent(q)}`), enabled: q.length > 1 })
   const tmdb = useQuery({ queryKey: ['search', q], queryFn: () => api<SearchHit[]>(`/search?q=${encodeURIComponent(q)}`), enabled: q.length > 1 })
@@ -24,7 +27,7 @@ export default function SearchPage() {
     <div className="space-y-8">
       <label className="flex items-center gap-3 rounded-xl border border-ink-600 bg-ink-850 px-4 focus-within:border-brand-500">
         <SearchIcon className="size-5 text-slate-500" />
-        <input autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder="Filme, série, álbum, livro…"
+        <input autoFocus value={text} onChange={(e) => { setText(e.target.value); setParams({ q: e.target.value }, { replace: true }) }} placeholder="Filme, série, álbum, livro…"
           className="w-full bg-transparent py-3 outline-none" />
       </label>
 
@@ -34,11 +37,11 @@ export default function SearchPage() {
             {lib.data && !lib.data.length && <Empty>Nada na biblioteca com esse nome.</Empty>}
             <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-7">
               {lib.data?.map((i) => (
-                <a key={i.id} href={jellyfinItemUrl(i.id)} target="_blank" rel="noreferrer">
+                <Link key={i.id} to={inHub('jellyfin', jellyfinItemUrl(i.id))}>
                   <Poster src={i.image + '?w=300'} alt={i.name} />
                   <p className="mt-1 truncate text-sm">{i.name}</p>
                   <p className="text-xs text-slate-500">{i.year}</p>
-                </a>
+                </Link>
               ))}
             </div>
           </Section>
