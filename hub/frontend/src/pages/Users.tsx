@@ -93,7 +93,7 @@ function UserForm({ init, onDone }: { init: { name: string; canRequest: boolean;
           className="w-full rounded-lg border border-ink-600 bg-ink-850 px-3 py-2 outline-none focus:border-brand-500 disabled:opacity-60" />
       </label>
       <label className="block space-y-1">
-        <span className="text-sm text-slate-400">Senha (a mesma em todos os serviços)</span>
+        <span className="text-sm text-slate-400">Senha (a mesma em todos os serviços, mínimo 8 caracteres)</span>
         <input value={pw} onChange={(e) => setPw(e.target.value)} type="text" autoComplete="off" autoFocus={init.existing}
           className="w-full rounded-lg border border-ink-600 bg-ink-850 px-3 py-2 outline-none focus:border-brand-500" />
       </label>
@@ -111,7 +111,7 @@ function UserForm({ init, onDone }: { init: { name: string; canRequest: boolean;
       )}
       {save.isError && <p className="text-sm text-red-300">{save.error instanceof ApiError ? save.error.message : 'Falhou'}</p>}
       <div className="flex gap-2">
-        <button disabled={save.isPending || !name.trim() || pw.length < 4}
+        <button disabled={save.isPending || !name.trim() || pw.length < 8}
           className="flex-1 rounded-lg bg-brand-500 py-2 text-sm font-medium text-ink-950 hover:bg-brand-400 disabled:opacity-50">
           {save.isPending ? 'Aplicando…' : init.existing ? 'Aplicar em todos os serviços' : 'Criar em todos os serviços'}
         </button>

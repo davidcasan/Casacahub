@@ -116,8 +116,8 @@ async def admin_ensure_user(body: dict = Body(...), me: Me = Depends(require_adm
     """Cria a pessoa (ou completa/alinha as contas dela) em todos os serviços, com o mesmo nome e senha."""
     name = (body.get("name") or "").strip()
     pw = body.get("password") or ""
-    if not name or len(pw) < 4:
-        raise HTTPException(400, "Informe o nome e uma senha com pelo menos 4 caracteres.")
+    if not name or len(pw) < 8:
+        raise HTTPException(400, "Informe o nome e uma senha com pelo menos 8 caracteres (exigência do Aurral).")
     can_request = body.get("canRequest")
     return await provision.ensure(_admin_creds(me), name, pw, None if can_request is None else bool(can_request))
 
