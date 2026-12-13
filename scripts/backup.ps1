@@ -13,7 +13,7 @@
 #>
 param(
   [string]$Dest = "D:\CasacaHub-backups",
-  [int]$Keep = 14,
+  [int]$Keep = 1,
   [switch]$Full
 )
 $ErrorActionPreference = 'Continue'
