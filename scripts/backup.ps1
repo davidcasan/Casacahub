@@ -17,25 +17,8 @@ param(
   [switch]$Full
 )
 $ErrorActionPreference = 'Continue'
-$U    = "C:\Users\Casaca Server"
-$Apps = "$U\Apps"
-
-# name = pasta no zip; path = origem; exclude = subpastas ignoradas (nomes de diretório)
-$targets = @(
-  @{ name='Radarr';      path='C:\ProgramData\Radarr';   exclude=@('logs','Backups','MediaCover','Sentry') }
-  @{ name='Sonarr';      path='C:\ProgramData\Sonarr';   exclude=@('logs','Backups','MediaCover','Sentry') }
-  @{ name='Prowlarr';    path='C:\ProgramData\Prowlarr'; exclude=@('logs','Backups','Sentry') }
-  @{ name='Bazarr';      path='C:\ProgramData\Bazarr';   exclude=@('log','cache','backup') }
-  @{ name='Seerr';       path="$Apps\Seerr\config";      exclude=@('logs','cache') }
-  @{ name='Jellyfin';    path="$U\Videos\Jellyfin";      exclude=@('cache','log','metadata','transcodes') }
-  @{ name='Aurral';      path='C:\ProgramData\Aurral';   exclude=@('logs','cache') }
-  @{ name='Playarr';     path="$Apps\Playarr\data";      exclude=@('cache') }
-  @{ name='Novelarr';    path='C:\CASACASERVER\Novelarr\data'; exclude=@('cache') }
-  @{ name='qBittorrent'; path="$U\AppData\Local\qBittorrent";  exclude=@('logs') }
-  @{ name='qBittorrent-ini'; path="$U\AppData\Roaming\qBittorrent"; exclude=@() }
-  @{ name='Mylar3';      path="$Apps\Mylar3\data";       exclude=@('logs','cache') }
-  @{ name='slskd';       path='C:\ProgramData\slskd';    exclude=@('logs') }
-)
+. (Join-Path $PSScriptRoot 'targets.ps1')
+$targets = $Targets
 if ($Full) {
   foreach ($t in $targets) { $t.exclude = @($t.exclude | Where-Object { $_ -notin 'metadata','MediaCover' }) }
 }
