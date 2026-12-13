@@ -29,6 +29,9 @@
 	handle /jellyfin* {
 		reverse_proxy 127.0.0.1:8096
 	}
+	handle /novelarr* {
+		reverse_proxy 127.0.0.1:8792
+	}
 	handle /playarr* {
 		reverse_proxy 127.0.0.1:8790
 	}
