@@ -12,7 +12,7 @@ from fastapi import Body, Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import auth, config
+from . import auth, config, provision
 from .auth import Me, current_user, require_admin
 from .config import BY_ID, LOCAL, SERVICES, UPDATES_FILE
 
@@ -98,6 +98,30 @@ def api_updates(_: Me = Depends(require_admin)):
     return [{"name": k, **{x: v.get(x) for x in ("latest", "checked", "updateAvailable")}} for k, v in ups.items()]
 
 
+# ------------------------------------------------------------------ usuários (admin)
+def _admin_creds(me: Me) -> provision.Admin:
+    pw = me.password()
+    if not pw:
+        raise HTTPException(409, "Saia e entre de novo no hub para liberar a gestão de usuários.")
+    return provision.Admin(me.name, pw, jf_headers(me))
+
+
+@app.get("/api/admin/users")
+async def admin_users(me: Me = Depends(require_admin)):
+    return await provision.inventory(_admin_creds(me))
+
+
+@app.post("/api/admin/users")
+async def admin_ensure_user(body: dict = Body(...), me: Me = Depends(require_admin)):
+    """Cria a pessoa (ou completa/alinha as contas dela) em todos os serviços, com o mesmo nome e senha."""
+    name = (body.get("name") or "").strip()
+    pw = body.get("password") or ""
+    if not name or len(pw) < 4:
+        raise HTTPException(400, "Informe o nome e uma senha com pelo menos 4 caracteres.")
+    can_request = body.get("canRequest")
+    return await provision.ensure(_admin_creds(me), name, pw, None if can_request is None else bool(can_request))
+
+
 # ------------------------------------------------------------------ Jellyfin
 def _jf_item(i: dict) -> dict:
     return {
@@ -155,19 +179,14 @@ async def jf_search(q: str, me: Me = Depends(current_user)):
 
 # ------------------------------------------------------------------ Seerr
 async def seerr_user_id(me: Me) -> int | None:
-    """Usuário do Seerr ligado a esta conta do Jellyfin; importa do Jellyfin se ainda não existir."""
+    """Usuário do Seerr ligado a esta conta do Jellyfin (None se não tiver conta lá)."""
     d = await get_json(f"{SEERR}/user", seerr_headers(), {"take": 500})
     want = me.user_id.replace("-", "").lower()
     for u in d.get("results", []):
         if (u.get("jellyfinUserId") or "").replace("-", "").lower() == want or \
            (u.get("jellyfinUsername") or "").lower() == me.name.lower():
             return u["id"]
-    r = await http.post(f"{SEERR}/user/import-from-jellyfin", headers=seerr_headers(), json={"jellyfinUserIds": [me.user_id]})
-    if r.status_code < 300:
-        made = r.json()
-        if made:
-            return made[0]["id"]
-    return None
+    return None  # sem conta no Seerr: não cria sozinho (contas são criadas na tela Usuários)
 
 
 _titles: dict[str, dict] = {}

@@ -13,6 +13,7 @@ from dataclasses import dataclass
 import httpx
 from fastapi import Depends, HTTPException, Request, Response
 
+from . import secret
 from .config import DATA, LOCAL
 
 COOKIE = "casacahub_session"
@@ -33,11 +34,19 @@ class Me:
     is_admin: bool
     jf_token: str
 
+    def password(self) -> str | None:
+        """Senha do hub (a mesma de todos os serviços), decifrada. None em sessões antigas."""
+        with _db() as c:
+            row = c.execute("select pw_enc from sessions where sid = ?", (self.sid,)).fetchone()
+        return secret.unprotect(row[0]) if row and row[0] else None
+
 
 def _db() -> sqlite3.Connection:
     DATA.mkdir(parents=True, exist_ok=True)
     c = sqlite3.connect(DATA / "hub.db")
     c.execute("create table if not exists sessions (sid text primary key, user_id text, name text, is_admin int, jf_token text, expires int)")
+    if "pw_enc" not in {r[1] for r in c.execute("pragma table_info(sessions)")}:
+        c.execute("alter table sessions add column pw_enc text")
     return c
 
 
@@ -53,8 +62,9 @@ async def login(username: str, password: str, response: Response) -> Me:
     me = Me(sid, u["Id"], u["Name"], bool(u.get("Policy", {}).get("IsAdministrator")), d["AccessToken"])
     with _db() as c:
         c.execute("delete from sessions where expires < ?", (int(time.time()),))
-        c.execute("insert into sessions values (?,?,?,?,?,?)",
-                  (me.sid, me.user_id, me.name, int(me.is_admin), me.jf_token, int(time.time()) + TTL))
+        c.execute("insert into sessions (sid, user_id, name, is_admin, jf_token, expires, pw_enc) values (?,?,?,?,?,?,?)",
+                  (me.sid, me.user_id, me.name, int(me.is_admin), me.jf_token, int(time.time()) + TTL,
+                   secret.protect(password)))
     response.set_cookie(COOKIE, me.sid, max_age=TTL, httponly=True, samesite="lax")
     return me
 

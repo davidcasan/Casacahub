@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import clsx from 'clsx'
-import { Grid2x2, House, LogOut, Search, X } from 'lucide-react'
+import { Grid2x2, House, LogOut, Search, Users as UsersIcon, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ServiceGrid } from './components/ServiceGrid'
@@ -9,6 +9,7 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import SearchPage from './pages/Search'
 import Services from './pages/Services'
+import Users from './pages/Users'
 
 type Panel = 'buscar' | 'servicos' | null
 
@@ -65,6 +66,12 @@ export default function App() {
           </nav>
           <div className="ml-auto flex items-center gap-3 text-sm text-slate-400">
             <span className="hidden sm:inline">{me.data.name}</span>
+            {me.data.isAdmin && (
+              <NavLink to="/usuarios" title="Usuários"
+                className={({ isActive }) => clsx('rounded-md p-1.5 hover:bg-ink-800 hover:text-slate-200', isActive && 'text-brand-400')}>
+                <UsersIcon className="size-4" />
+              </NavLink>
+            )}
             <button onClick={logout} title="Sair" className="rounded-md p-1.5 hover:bg-ink-800 hover:text-slate-200">
               <LogOut className="size-4" />
             </button>
@@ -78,6 +85,7 @@ export default function App() {
           <Route path="/buscar" element={<SearchPage />} />
           <Route path="/servicos" element={<Services />} />
           <Route path="/servicos/:id" element={<Services />} />
+          {me.data.isAdmin && <Route path="/usuarios" element={<Users />} />}
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </main>
