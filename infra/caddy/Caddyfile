@@ -43,10 +43,26 @@
 	}
 }
 
-# Aurral manda X-Frame-Options/CSP que impedem abrir dentro do hub; nesta porta ele sai sem eles.
+# Portas por onde o hub embute o Aurral e o Jellyfin. Em /__hub/ o hub faz o login automático
+# na origem do próprio serviço (eles guardam o acesso no localStorage, que é separado por porta).
+# O Aurral manda X-Frame-Options/CSP que impedem abrir dentro do hub; aqui ele sai sem eles.
 :13001 {
-	reverse_proxy 127.0.0.1:3001 {
-		header_down -X-Frame-Options
-		header_down -Content-Security-Policy
+	handle /__hub/* {
+		reverse_proxy 127.0.0.1:8794
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3001 {
+			header_down -X-Frame-Options
+			header_down -Content-Security-Policy
+		}
+	}
+}
+
+:18096 {
+	handle /__hub/* {
+		reverse_proxy 127.0.0.1:8794
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8096
 	}
 }

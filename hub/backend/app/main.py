@@ -9,10 +9,10 @@ from urllib.parse import quote
 
 import httpx
 from fastapi import Body, Depends, FastAPI, HTTPException, Request, Response
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import auth, config, provision
+from . import auth, config, provision, sso
 from .auth import Me, current_user, require_admin
 from .config import BY_ID, LOCAL, SERVICES, UPDATES_FILE
 
@@ -96,6 +96,23 @@ async def api_services(me: Me = Depends(current_user)):
 def api_updates(_: Me = Depends(require_admin)):
     ups = _updates()
     return [{"name": k, **{x: v.get(x) for x in ("latest", "checked", "updateAvailable")}} for k, v in ups.items()]
+
+
+# ------------------------------------------------------------------ login automático
+@app.get("/__hub/sso/{svc}")
+async def hub_sso(svc: str, request: Request, next: str = "/"):
+    if svc not in sso.PORTS:
+        raise HTTPException(404)
+    try:
+        me = current_user(request)
+    except HTTPException:
+        me = None
+    if me is None:  # sem sessão no hub: vai direto ao serviço, que pede a senha
+        port = sso.PORTS[svc][1] if svc in ("jellyfin", "aurral") else sso.PORTS[svc][0]
+        return RedirectResponse(f"{request.url.scheme}://{sso._host(request)}:{port}{sso._safe_next(next)}")
+    if svc in sso.COOKIE_SVC:
+        return await sso.cookie_login(svc, me, request, next)
+    return await sso.storage_login(svc, me, request, next)
 
 
 # ------------------------------------------------------------------ usuários (admin)

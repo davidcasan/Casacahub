@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { ArrowLeft, ExternalLink, Maximize } from 'lucide-react'
 import { useRef } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { api, embedUrl, serviceUrl, type Service } from '../api'
+import { api, ssoUrl, type Service } from '../api'
 import { ServiceGrid } from '../components/ServiceGrid'
 
 export default function Services() {
@@ -20,15 +20,16 @@ export default function Services() {
 function Embedded({ s }: { s: Service }) {
   const [params] = useSearchParams()
   const box = useRef<HTMLDivElement>(null)
-  const base = embedUrl(s)
+  // ?url= aponta uma página do serviço; só o caminho é usado (o endereço vem do próprio hub).
+  let next = '/'
   const want = params.get('url')
-  let src = base
   if (want) {
     try {
       const u = new URL(want, location.href)
-      if (u.hostname === location.hostname) src = u.href
+      if (u.hostname === location.hostname) next = u.pathname + u.search + u.hash
     } catch { /* ignora url inválida */ }
   }
+  const src = ssoUrl(s, next)
   return (
     <div ref={box} className="fixed inset-x-0 top-14 bottom-16 flex flex-col bg-ink-900 sm:bottom-0">
       <div className="flex items-center gap-3 border-b border-ink-700 px-4 py-2 text-sm">
@@ -38,7 +39,7 @@ function Embedded({ s }: { s: Service }) {
           className="ml-auto flex items-center gap-1 text-slate-400 hover:text-slate-200">
           <Maximize className="size-3.5" /> <span className="hidden sm:inline">Tela cheia</span>
         </button>
-        <a href={want ? src : serviceUrl(s)} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-slate-400 hover:text-slate-200">
+        <a href={src} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-slate-400 hover:text-slate-200">
           <span className="hidden sm:inline">Nova aba</span> <ExternalLink className="size-3.5" />
         </a>
       </div>

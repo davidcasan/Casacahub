@@ -74,7 +74,12 @@ def logout(request: Request, response: Response) -> None:
     if sid:
         with _db() as c:
             c.execute("delete from sessions where sid = ?", (sid,))
+        from . import sso
+        sso.forget(sid)
     response.delete_cookie(COOKIE)
+    # sai também dos serviços em que o hub fez o login
+    for name in ("connect.sid", "playarr_session", "novelarr_session"):
+        response.delete_cookie(name, path="/")
 
 
 def drop(sid: str) -> None:

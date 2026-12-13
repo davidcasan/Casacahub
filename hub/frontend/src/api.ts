@@ -114,7 +114,7 @@ export function jellyfinAppUrl(itemId: string): string {
 export const portUrl = (port: number) => `${location.protocol}//${location.hostname}:${port}/`
 
 // Serviços que mandam X-Frame-Options: o Caddy os serve sem esse cabeçalho em outra porta.
-const FRAME_PORT: Record<number, number> = { 3001: 13001 }
+const FRAME_PORT: Record<number, number> = { 3001: 13001, 8096: 18096 }
 
 export function embedUrl(s: Pick<Service, 'path' | 'port'>): string {
   if (s.path) return s.path
@@ -124,4 +124,17 @@ export function embedUrl(s: Pick<Service, 'path' | 'port'>): string {
 /** Rota do hub que abre um serviço embutido (menu fixo), opcionalmente numa página específica. */
 export function inHub(id: string, url?: string): string {
   return `/servicos/${id}` + (url ? `?url=${encodeURIComponent(url)}` : '')
+}
+
+// Serviços com login automático (mesmo usuário e senha do hub).
+const SSO_COOKIE = new Set(['seerr', 'playarr', 'novelarr'])   // o hub entrega o cookie e redireciona
+const SSO_STORAGE = new Set(['jellyfin', 'aurral'])            // a página do hub roda na porta do serviço
+
+/** Endereço que abre o serviço já logado, na página `next` (caminho local do serviço). */
+export function ssoUrl(s: Pick<Service, 'id' | 'path' | 'port'>, next = '/'): string {
+  const q = `?next=${encodeURIComponent(next)}`
+  if (SSO_COOKIE.has(s.id)) return `/__hub/sso/${s.id}${q}`
+  if (SSO_STORAGE.has(s.id)) return `${location.protocol}//${location.hostname}:${FRAME_PORT[s.port] ?? s.port}/__hub/sso/${s.id}${q}`
+  const base = embedUrl(s)
+  return next === '/' ? base : base.replace(/\/$/, '') + next
 }

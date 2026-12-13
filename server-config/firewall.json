@@ -806,5 +806,13 @@
         "Protocol": "TCP",
         "LocalPort": "13001",
         "Program": "C:\\Users\\Casaca Server\\Apps\\caddy\\caddy.exe"
+    },
+    {
+        "Name": "CasacaHub Caddy (18096 Jellyfin)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "18096",
+        "Program": "C:\\Users\\Casaca Server\\Apps\\caddy\\caddy.exe"
     }
 ]
