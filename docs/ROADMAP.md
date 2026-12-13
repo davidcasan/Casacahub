@@ -30,7 +30,7 @@ Manifesto único dos serviços: [installer/services.json](../installer/services.
 ## Fase 3 — Hub web próprio
 - Widgets via API: busca global, fila de downloads, adicionados recentemente, pedidos, legendas faltando.
 - Interface completa de cada serviço em iframe via proxy (uso avançado).
-- APIs a conferir: Aurral, Novelarr.
+- APIs a conferir: Aurral (lklynet/aurral). Novelarr é próprio (davidcasan/Novelarr, porta 8792): API sob nosso controle.
 - Referências/base: Homarr, Homepage, Organizr.
 
 ## Fase 4 — App Android (PWA + Capacitor)
