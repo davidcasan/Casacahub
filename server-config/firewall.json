@@ -645,7 +645,7 @@
         "Profile": "Any",
         "Protocol": "TCP",
         "LocalPort": "3001",
-        "Program": "C:\\Users\\Casaca Server\\Apps\\node26\\node.exe"
+        "Program": "C:\\Users\\Casaca Server\\Apps\\node2613\\node.exe"
     },
     {
         "Name": "slskd web (5030)",
