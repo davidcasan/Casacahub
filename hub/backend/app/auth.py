@@ -45,6 +45,7 @@ def _db() -> sqlite3.Connection:
     DATA.mkdir(parents=True, exist_ok=True)
     c = sqlite3.connect(DATA / "hub.db")
     c.execute("create table if not exists sessions (sid text primary key, user_id text, name text, is_admin int, jf_token text, expires int)")
+    c.execute("create table if not exists prefs (user_id text, key text, value text, primary key (user_id, key))")
     if "pw_enc" not in {r[1] for r in c.execute("pragma table_info(sessions)")}:
         c.execute("alter table sessions add column pw_enc text")
     return c
@@ -102,3 +103,17 @@ def require_admin(me: Me = Depends(current_user)) -> Me:
     if not me.is_admin:
         raise HTTPException(403, "Só administradores")
     return me
+
+
+def get_pref(user_id: str, key: str) -> str | None:
+    with _db() as c:
+        row = c.execute("select value from prefs where user_id = ? and key = ?", (user_id, key)).fetchone()
+    return row[0] if row else None
+
+
+def set_pref(user_id: str, key: str, value: str | None) -> None:
+    with _db() as c:
+        if value is None:
+            c.execute("delete from prefs where user_id = ? and key = ?", (user_id, key))
+        else:
+            c.execute("insert or replace into prefs values (?,?,?)", (user_id, key, value))

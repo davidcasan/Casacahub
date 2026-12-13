@@ -1,6 +1,8 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import clsx from 'clsx'
-import { Grid2x2, House, LogOut, Search, Users as UsersIcon, X } from 'lucide-react'
+import { Grid2x2, House, LogOut, Search, UserRound, Users as UsersIcon, X } from 'lucide-react'
+import { Account } from './components/Account'
+import { Sheet } from './components/Sheet'
 import { useEffect, useState } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ServiceGrid } from './components/ServiceGrid'
@@ -16,6 +18,7 @@ type Panel = 'buscar' | 'servicos' | null
 export default function App() {
   const qc = useQueryClient()
   const [panel, setPanel] = useState<Panel>(null)
+  const [account, setAccount] = useState(false)
   const loc = useLocation()
   useEffect(() => setPanel(null), [loc.pathname, loc.search])
   useEffect(() => {
@@ -65,7 +68,10 @@ export default function App() {
             </button>
           </nav>
           <div className="ml-auto flex items-center gap-3 text-sm text-slate-400">
-            <span className="hidden sm:inline">{me.data.name}</span>
+            <button onClick={() => setAccount(true)} title="Minha conta"
+              className="flex items-center gap-1.5 rounded-md px-1.5 py-1 hover:bg-ink-800 hover:text-slate-200">
+              <UserRound className="size-4 sm:hidden" /><span className="hidden sm:inline">{me.data.name}</span>
+            </button>
             {me.data.isAdmin && (
               <NavLink to="/usuarios" title="Usuários"
                 className={({ isActive }) => clsx('rounded-md p-1.5 hover:bg-ink-800 hover:text-slate-200', isActive && 'text-brand-400')}>
@@ -79,6 +85,9 @@ export default function App() {
         </div>
       </header>
       <DropPanel panel={panel} onClose={() => setPanel(null)} />
+      <Sheet open={account} onClose={() => setAccount(false)}>
+        {account && <Account me={me.data} onDone={() => setAccount(false)} />}
+      </Sheet>
       <main className="mx-auto max-w-6xl px-4 py-6">
         <Routes>
           <Route path="/" element={<Home me={me.data} />} />

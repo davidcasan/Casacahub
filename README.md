@@ -14,6 +14,12 @@ Hub central do CASACASERVER: um endereço só para Radarr, Sonarr, Prowlarr, Baz
 
 Segredos (chaves de API, tokens) ficam no servidor em `.env`, nunca no git.
 
+## Acesso
+
+- Hub: **http://casacaserver.netbird.cloud** (pela NetBird; prefira o nome ao IP 100.73.73.33, que falha em PCs com outra VPN na faixa 100.x). Na rede de casa: http://192.168.0.95.
+- Contas: cada pessoa entra com o usuário e senha dela (os mesmos no Jellyfin, Seerr, Aurral, Playarr e Novelarr). Admin cria e ajusta em **Usuários**, no hub.
+- Portas do Caddy: 80 (hub e *arr), 13001 (Aurral embutido), 18096 (Jellyfin embutido).
+
 ## No servidor
 
 O repositório fica em `C:\Users\Casaca Server\Apps\CasacaHub` (mesma estrutura de pastas).

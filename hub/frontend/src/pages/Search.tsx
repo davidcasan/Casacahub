@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Search as SearchIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { api, inHub, jellyfinItemUrl, tmdbImg, type JfItem, type SearchHit, type Season } from '../api'
+import { api, inHub, jellyfinItemUrl, type Me, tmdbImg, type JfItem, type SearchHit, type Season } from '../api'
 import { Sheet } from '../components/Sheet'
 import { Empty, Pill, Poster, Section } from '../components/ui'
 
@@ -60,6 +60,7 @@ export default function SearchPage() {
 
 function Hit({ h }: { h: SearchHit }) {
   const qc = useQueryClient()
+  const me = qc.getQueryData<Me>(['me'])
   const [done, setDone] = useState(false)
   const [picking, setPicking] = useState(false)
   const req = useMutation({
@@ -79,7 +80,16 @@ function Hit({ h }: { h: SearchHit }) {
       <p className="mt-1.5 truncate text-sm font-medium" title={h.title}>{h.title}</p>
       <p className="text-xs text-slate-500">{h.type === 'movie' ? 'Filme' : 'Série'} {h.year && `· ${h.year}`}</p>
       <div className="mt-2">
-        {can ? (
+        {can && me && !me.canRequest ? (
+          me.ownSeerr ? (
+            <a href={`${me.ownSeerr}/${h.type}/${h.tmdbId}`} target="_blank" rel="noreferrer"
+              className="block w-full rounded-lg border border-brand-500/60 py-1.5 text-center text-sm font-medium text-brand-300 hover:bg-brand-500/10">
+              Pedir no meu servidor
+            </a>
+          ) : (
+            <p className="text-xs text-slate-500">Pedidos não liberados para você. Tem servidor em casa? Ligue em <b>Minha conta</b>.</p>
+          )
+        ) : can ? (
           <button onClick={() => (h.type === 'tv' ? setPicking(true) : req.mutate(undefined))} disabled={req.isPending}
             className="w-full rounded-lg bg-brand-500 py-1.5 text-sm font-medium text-ink-950 hover:bg-brand-400 disabled:opacity-50">
             {req.isPending ? 'Pedindo…' : h.type === 'tv' ? 'Pedir temporadas' : 'Pedir'}

@@ -54,8 +54,27 @@ def api_logout(request: Request, response: Response):
 
 
 @app.get("/api/auth/me")
-def api_me(me: Me = Depends(current_user)):
-    return {"name": me.name, "isAdmin": me.is_admin, "userId": me.user_id}
+async def api_me(me: Me = Depends(current_user)):
+    try:
+        su = await seerr_user(me)
+    except httpx.HTTPError:
+        su = None
+    can = bool(su and su.get("permissions", 0) & provision.SEERR_REQUEST_ANY)
+    return {"name": me.name, "isAdmin": me.is_admin, "userId": me.user_id, "canRequest": can,
+            "ownSeerr": auth.get_pref(me.user_id, "ownSeerr")}
+
+
+@app.put("/api/auth/prefs")
+def api_prefs(body: dict = Body(...), me: Me = Depends(current_user)):
+    """Preferências da pessoa. ownSeerr: endereço do Seerr/Overseerr/Jellyseerr da casa dela (ou vazio)."""
+    if "ownSeerr" in body:
+        url = (body.get("ownSeerr") or "").strip().rstrip("/")
+        if url and not url.lower().startswith(("http://", "https://")):
+            url = "http://" + url
+        if url and (" " in url or len(url) > 200):
+            raise HTTPException(400, "Endereço inválido")
+        auth.set_pref(me.user_id, "ownSeerr", url or None)
+    return {"ownSeerr": auth.get_pref(me.user_id, "ownSeerr")}
 
 
 # ------------------------------------------------------------------ serviços
@@ -195,14 +214,21 @@ async def jf_search(q: str, me: Me = Depends(current_user)):
 
 
 # ------------------------------------------------------------------ Seerr
-async def seerr_user_id(me: Me) -> int | None:
+async def seerr_user(me: Me) -> dict | None:
     """Usuário do Seerr ligado a esta conta do Jellyfin (None se não tiver conta lá)."""
     d = await get_json(f"{SEERR}/user", seerr_headers(), {"take": 500})
     want = me.user_id.replace("-", "").lower()
     for u in d.get("results", []):
         if (u.get("jellyfinUserId") or "").replace("-", "").lower() == want or \
            (u.get("jellyfinUsername") or "").lower() == me.name.lower():
-            return u["id"]
+            return u
+    return None
+
+
+async def seerr_user_id(me: Me) -> int | None:
+    u = await seerr_user(me)
+    if u:
+        return u["id"]
     return None  # sem conta no Seerr: não cria sozinho (contas são criadas na tela Usuários)
 
 
@@ -288,9 +314,12 @@ async def api_tv(tmdb_id: int, me: Me = Depends(current_user)):
 
 @app.post("/api/request")
 async def api_make_request(body: dict = Body(...), me: Me = Depends(current_user)):
-    uid = await seerr_user_id(me)
-    if not uid:
+    su = await seerr_user(me)
+    if not su:
         raise HTTPException(400, "Sua conta ainda não existe no Seerr")
+    if not su.get("permissions", 0) & provision.SEERR_REQUEST_ANY:
+        raise HTTPException(403, "Sua conta não pode pedir filmes e séries aqui")
+    uid = su["id"]
     payload: dict[str, Any] = {"mediaType": body["type"], "mediaId": int(body["tmdbId"])}
     if body["type"] == "tv":
         seasons = body.get("seasons")

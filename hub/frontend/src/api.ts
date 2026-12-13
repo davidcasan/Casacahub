@@ -26,7 +26,7 @@ export async function api<T>(path: string, init?: RequestInit & { json?: unknown
   return res.json() as Promise<T>
 }
 
-export type Me = { name: string; isAdmin: boolean; userId: string }
+export type Me = { name: string; isAdmin: boolean; userId: string; canRequest: boolean; ownSeerr: string | null }
 
 export type Service = {
   id: string

@@ -20,4 +20,5 @@ $Targets = @(
   @{ name='qBittorrent-ini'; path="$U\AppData\Roaming\qBittorrent"; exclude=@();       stop='qbittorrent\.exe'; run='qBittorrent' }
   @{ name='Mylar3';   path="$Apps\Mylar3\data";       exclude=@('logs','cache');                         stop='Apps\\Mylar3|Mylar3-start';  run='Mylar3' }
   @{ name='slskd';    path='C:\ProgramData\slskd';    exclude=@('logs');                                 stop='slskd';                      run='slskd' }
+  @{ name='CasacaHub'; path="$Apps\CasacaHub\data"; exclude=@();                                       stop='CasacaHub\\hub\\backend'; run='CasacaHub' }
 )

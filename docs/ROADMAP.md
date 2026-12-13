@@ -10,9 +10,9 @@ Servidor: CASACASERVER (Windows, 192.168.0.95), serviços nativos (sem Docker).
 ## Fase 1 — Proxy reverso (base de tudo) ✅
 Feito em 2026-12-13: Caddy na porta 80. `/radarr`, `/sonarr`, `/prowlarr`, `/bazarr` (URL Base configurada) e `/qbit`. Jellyfin, Seerr, Aurral, Playarr, Novelarr, Mylar3 e slskd seguem nas portas próprias (sem suporte a prefixo ou quebraria clientes).
 
-- [ ] Caddy como serviço do Windows, um endereço só: `/radarr`, `/sonarr`, `/prowlarr`, `/bazarr`, `/seerr`, `/jellyfin`, `/playarr`…
-- [ ] Configurar "URL Base" em cada *arr (Settings → General).
-- [ ] Remover/ajustar cabeçalhos `X-Frame-Options` / CSP para permitir iframe do hub.
+- [x] Caddy iniciado com o Windows (HKCU Run + tarefa "Caddy (iniciar)").
+- [x] "URL Base" em cada *arr.
+- [x] Cabeçalhos `X-Frame-Options`/CSP ajustados para o hub embutir tudo. O Aurral (que bloqueia iframe) é servido sem eles na porta **13001**; o Jellyfin ganhou a porta **18096**. Nas duas, `/__hub/` vai para o hub (login automático).
 - Ver [infra/caddy/Caddyfile](../infra/caddy/Caddyfile).
 
 ## Fase 2 — Backup, restauração e instalador ✅
@@ -29,8 +29,15 @@ Guardar no repositório (pasta `server-config/`):
 
 Manifesto único dos serviços: [installer/services.json](../installer/services.json).
 
-## Fase 3 — Hub web próprio (1ª versão no ar)
-No ar em http://192.168.0.95 (2026-12-13): login com a conta do Jellyfin; continuar assistindo, adicionados recentemente, pedidos (aprovar/recusar), busca + pedir, fila de downloads, legendas faltando, atualizações, status e UIs dos *arr embutidas. Código em `hub/` (FastAPI + React/Vite/Tailwind, porta 8794 atrás do Caddy).
+## Fase 3 — Hub web próprio ✅
+No ar em **http://casacaserver.netbird.cloud** (endereço padrão: funciona por IPv4 e IPv6 na NetBird; na rede de casa também http://192.168.0.95). Código em `hub/` (FastAPI + React/Vite/Tailwind, porta 8794 atrás do Caddy).
+
+- Login com a conta do Jellyfin. Início com destaques (filme/série, álbum, playlist, livro, HQ), continuar assistindo, recentes, playlists, música, livros, HQ, jogos, pedidos e fila.
+- Busca + pedir (temporadas específicas). Quem não pode pedir vê um aviso; em **Minha conta** cada pessoa pode ligar o Seerr/Overseerr/Jellyseerr da casa dela ("Pedir no meu servidor").
+- Todo serviço abre **dentro do hub**, com o menu fixo e botão de tela cheia. Menu Buscar/Serviços em painel deslizante; Administração recolhível.
+- **Usuários** (só admin): cria a pessoa com o mesmo nome e senha no Jellyfin, Seerr, Aurral, Playarr e Novelarr, sempre como usuário comum (contas já existentes são mantidas, só a senha é alinhada). Senha mínima de 8 caracteres (exigência do Aurral).
+- **Login automático** nesses cinco serviços: a senha do hub fica cifrada (DPAPI) na sessão. Seerr/Playarr/Novelarr recebem o cookie de sessão pelo hub; Jellyfin/Aurral, pela página `/__hub/` servida na porta deles. Depois de atualizar o hub, cada pessoa sai e entra uma vez.
+- Visual: logo de átomo azul, fonte Geist embutida (funciona offline), paleta azul/preto/branco.
 
 - Widgets via API: busca global, fila de downloads, adicionados recentemente, pedidos, legendas faltando.
 - Interface completa de cada serviço em iframe via proxy (uso avançado).

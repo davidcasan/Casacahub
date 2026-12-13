@@ -10,11 +10,14 @@
     Radarr/Sonarr -> qBittorrent (só confere)
     Seerr -> Radarr, Sonarr, Jellyfin
     Bazarr -> Radarr, Sonarr
+    Seerr: endereço externo do Jellyfin (links "assistir") = nome da NetBird
+    Hub: portas do Caddy que embutem Jellyfin (18096) e Aurral (13001) com login automático
 #>
 param([switch]$Fix)
 $ErrorActionPreference = 'Stop'
 $Seerr  = 'C:\Users\Casaca Server\Apps\Seerr\config\settings.json'
 $Bazarr = 'C:\ProgramData\Bazarr\config\config.yaml'
+$PublicName = 'casacaserver.netbird.cloud'   # endereço padrão (funciona por IPv4 e IPv6 na NetBird)
 $port = @{ Radarr = 7878; Sonarr = 8989; Prowlarr = 9696; Seerr = 5055; Bazarr = 6767; Jellyfin = 8096 }
 $script:bad = 0
 function Ok($m)   { Write-Output "  OK    $m" }
@@ -129,6 +132,14 @@ try {
   if ($jok) { Ok 'Seerr -> Jellyfin' } else {
     Bad 'Seerr -> Jellyfin: chave recusada. Gere uma no Jellyfin (Painel > Chaves de API) e cole no Seerr (Settings > Jellyfin)'
   }
+  $ext = "http://${PublicName}:8096"
+  if ("$($s.jellyfin.externalHostname)".TrimEnd('/') -eq $ext) { Ok 'Seerr: links do Jellyfin pelo nome da NetBird' } else {
+    Bad "Seerr: endereço externo do Jellyfin é '$($s.jellyfin.externalHostname)' (esperado $ext)"
+    if ($Fix) {
+      Invoke-RestMethod 'http://127.0.0.1:5055/api/v1/settings/jellyfin' -Method Post -Headers @{ 'X-Api-Key' = $s.main.apiKey } -ContentType 'application/json' -Body (@{ externalHostname = $ext } | ConvertTo-Json) | Out-Null
+      Done 'Seerr: endereço externo do Jellyfin atualizado'
+    }
+  }
 } catch { Bad "Seerr: $($_.Exception.Message)" }
 
 # --- Bazarr -> Radarr/Sonarr ---
@@ -183,6 +194,16 @@ foreach ($app in @(
   } catch { Bad "$($app.n): $($_.Exception.Message)" }
 }
 Remove-Item $kvFile -ErrorAction SilentlyContinue
+
+# --- Hub: portas do Caddy para embutir Jellyfin/Aurral com login automático ---
+Write-Output 'Hub (Caddy)'
+foreach ($c in @(@{ n = 'hub'; p = 80; svc = 'jellyfin' }, @{ n = 'Jellyfin embutido'; p = 18096; svc = 'jellyfin' }, @{ n = 'Aurral embutido'; p = 13001; svc = 'aurral' })) {
+  # sem sessão do hub, /__hub/sso redireciona direto ao serviço: prova que a rota chega no hub
+  $code = 0
+  try { $code = (Invoke-WebRequest "http://127.0.0.1:$($c.p)/__hub/sso/$($c.svc)" -UseBasicParsing -MaximumRedirection 0 -ErrorAction Stop).StatusCode }
+  catch { if ($_.Exception.Response) { $code = [int]$_.Exception.Response.StatusCode } }
+  if ($code -in 302, 307) { Ok "$($c.n) (porta $($c.p))" } else { Bad "$($c.n) (porta $($c.p)): resposta $code. Confira o Caddyfile e se o hub está no ar" }
+}
 
 Write-Output ''
 if ($script:bad) { Write-Output ("$($script:bad) problema(s)." + $(if (-not $Fix) { ' Rode com -Fix para corrigir.' } else { '' })); exit 1 }
