@@ -27,9 +27,9 @@ export default function Login({ onDone }: { onDone: () => void }) {
     <div className="grid min-h-screen place-items-center px-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-2xl border border-ink-700 bg-ink-800 p-6">
         <div className="flex items-center gap-3">
-          <img src="/icon.svg" className="size-10" alt="" />
+          <img src="/logo.svg" className="size-12 drop-shadow-[0_0_16px_rgba(31,168,245,0.4)]" alt="" />
           <div>
-            <h1 className="text-lg font-semibold">CasacaHub</h1>
+            <h1 className="text-xl font-semibold tracking-tight">Casaca<span className="text-brand-400">Hub</span></h1>
             <p className="text-sm text-slate-400">Entre com sua conta do Jellyfin</p>
           </div>
         </div>

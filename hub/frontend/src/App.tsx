@@ -49,10 +49,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen pb-20 sm:pb-0">
-      <header className="sticky top-0 z-20 border-b border-ink-700 bg-ink-900">
+      <header className="sticky top-0 z-20 border-b border-white/[0.06] bg-ink-900">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
-          <img src="/icon.svg" className="size-7" alt="" />
-          <span className="font-semibold">CasacaHub</span>
+          <img src="/logo.svg" className="size-8 drop-shadow-[0_0_10px_rgba(31,168,245,0.35)]" alt="" />
+          <span className="text-[17px] font-semibold tracking-tight">Casaca<span className="text-brand-400">Hub</span></span>
           <nav className="fixed inset-x-0 bottom-0 flex justify-around border-t border-ink-700 bg-ink-900 py-1 sm:static sm:ml-4 sm:justify-start sm:gap-1 sm:border-0 sm:bg-transparent sm:py-0">
             <NavLink to="/" end className={({ isActive }) => tabCls(isActive && !panel)}>
               <House className="size-5 sm:size-4" /> Início

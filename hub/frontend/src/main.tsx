@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.tsx'
 import { ApiError } from './api'
+import '@fontsource-variable/geist'
 import './index.css'
 
 // Qualquer 401 (sessão do hub ou token do Jellyfin expirado) volta para a tela de login.

@@ -1,17 +1,17 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --color-ink-950: #07090e;
-  --color-ink-900: #0b0e14;
-  --color-ink-850: #10141c;
-  --color-ink-800: #151a24;
-  --color-ink-700: #1e2532;
-  --color-ink-600: #2b3445;
-  --color-brand-300: #f3b089;
-  --color-brand-400: #ec8f5c;
-  --color-brand-500: #e0703a;
-  --color-brand-600: #c75a26;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-ink-950: #000000;
+  --color-ink-900: #05070b;
+  --color-ink-850: #0a0d14;
+  --color-ink-800: #10141d;
+  --color-ink-700: #1a202c;
+  --color-ink-600: #273042;
+  --color-brand-300: #8fdcff;
+  --color-brand-400: #4cc3ff;
+  --color-brand-500: #1fa8f5;
+  --color-brand-600: #0a84d6;
 }
 
 html,
@@ -22,6 +22,14 @@ body,
 
 body {
   @apply bg-ink-900 text-slate-200 antialiased;
+  font-feature-settings: 'ss01', 'cv11';
+  letter-spacing: -0.011em;
+  background-image: radial-gradient(1200px 500px at 50% -200px, rgb(31 168 245 / 0.10), transparent 70%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
 }
 
 ::selection {
@@ -30,7 +38,7 @@ body {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #2b3445 transparent;
+  scrollbar-color: #273042 transparent;
 }
 
 .no-scrollbar {
