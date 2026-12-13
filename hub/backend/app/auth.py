@@ -18,7 +18,11 @@ from .config import DATA, LOCAL
 COOKIE = "casacahub_session"
 TTL = 60 * 60 * 24 * 90  # 90 dias
 JF = f"{LOCAL}:8096"
-JF_CLIENT = 'MediaBrowser Client="CasacaHub", Device="CasacaHub", DeviceId="casacahub-hub", Version="1.0"'
+
+
+def jf_client(sid: str) -> str:
+    # DeviceId único por sessão: o Jellyfin revoga o token anterior quando o mesmo aparelho loga de novo.
+    return f'MediaBrowser Client="CasacaHub", Device="CasacaHub", DeviceId="casacahub-{sid[:16]}", Version="1.0"'
 
 
 @dataclass
@@ -38,14 +42,15 @@ def _db() -> sqlite3.Connection:
 
 
 async def login(username: str, password: str, response: Response) -> Me:
+    sid = secrets.token_urlsafe(32)
     async with httpx.AsyncClient(timeout=15) as cl:
         r = await cl.post(f"{JF}/Users/AuthenticateByName", json={"Username": username, "Pw": password},
-                          headers={"Authorization": JF_CLIENT})
+                          headers={"Authorization": jf_client(sid)})
     if r.status_code != 200:
         raise HTTPException(401, "Usuário ou senha inválidos")
     d = r.json()
     u = d["User"]
-    me = Me(secrets.token_urlsafe(32), u["Id"], u["Name"], bool(u.get("Policy", {}).get("IsAdministrator")), d["AccessToken"])
+    me = Me(sid, u["Id"], u["Name"], bool(u.get("Policy", {}).get("IsAdministrator")), d["AccessToken"])
     with _db() as c:
         c.execute("delete from sessions where expires < ?", (int(time.time()),))
         c.execute("insert into sessions values (?,?,?,?,?,?)",
@@ -60,6 +65,11 @@ def logout(request: Request, response: Response) -> None:
         with _db() as c:
             c.execute("delete from sessions where sid = ?", (sid,))
     response.delete_cookie(COOKIE)
+
+
+def drop(sid: str) -> None:
+    with _db() as c:
+        c.execute("delete from sessions where sid = ?", (sid,))
 
 
 def current_user(request: Request) -> Me:

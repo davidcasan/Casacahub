@@ -1,9 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowUpCircle, Check, Download, Globe, Play, Subtitles, X } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
-  api, isAndroid, jellyfinAppUrl, jellyfinItemUrl, portUrl, serviceUrl, tmdbImg,
+  api, inHub, isAndroid, jellyfinAppUrl, jellyfinItemUrl, tmdbImg,
   type Book, type Game, type JfItem, type Me, type QueueItem, type Req, type Service, type Update,
 } from '../api'
 import { Sheet } from '../components/Sheet'
@@ -12,9 +12,11 @@ import { Bar, Card, Empty, Pill, Poster, Section } from '../components/ui'
 export default function Home({ me }: { me: Me }) {
   return (
     <div className="space-y-10">
+      <Featured />
       <MediaRows />
+      <MusicRows />
+      <BooksRows />
       <GamesRow />
-      <BooksRow />
       <div className="grid gap-10 lg:grid-cols-2">
         <Requests me={me} />
         {me.isAdmin ? <Queue /> : <QuickLinks />}
@@ -30,16 +32,19 @@ export default function Home({ me }: { me: Me }) {
   )
 }
 
-function Row({ items }: { items: JfItem[] }) {
+const jfHub = (id: string) => inHub('jellyfin', jellyfinItemUrl(id))
+
+function Row({ items, square }: { items: JfItem[]; square?: boolean }) {
   const [open, setOpen] = useState<JfItem | null>(null)
+  const nav = useNavigate()
   // No Android, oferece o app oficial (toca melhor: formatos, legendas, segundo plano).
-  const pick = (i: JfItem) => (isAndroid() ? setOpen(i) : window.open(jellyfinItemUrl(i.id), '_blank', 'noreferrer'))
+  const pick = (i: JfItem) => (isAndroid() ? setOpen(i) : nav(jfHub(i.id)))
   return (
     <>
       <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
         {items.map((i) => (
           <button key={i.id} onClick={() => pick(i)} className="w-28 shrink-0 text-left sm:w-32">
-            <Poster src={i.image + '?w=300'} alt={i.name} />
+            <Poster src={i.image + '?w=300'} alt={i.name} className={square ? '!aspect-square' : undefined} />
             {i.progress ? <Bar value={i.progress} className="mt-1" /> : null}
             <p className="mt-1.5 truncate text-sm">{i.series ?? i.name}</p>
             <p className="truncate text-xs text-slate-500">{i.series ? i.name : i.year}</p>
@@ -59,10 +64,10 @@ function Row({ items }: { items: JfItem[] }) {
                 className="flex items-center justify-center gap-2 rounded-lg bg-brand-500 py-2 text-sm font-medium text-ink-950 hover:bg-brand-400">
                 <Play className="size-4" /> Abrir no app Jellyfin
               </a>
-              <a href={jellyfinItemUrl(open.id)} target="_blank" rel="noreferrer"
+              <Link to={jfHub(open.id)}
                 className="flex items-center justify-center gap-2 rounded-lg border border-ink-600 py-2 text-sm hover:bg-ink-700">
-                <Globe className="size-4" /> Abrir no navegador
-              </a>
+                <Globe className="size-4" /> Abrir aqui no hub
+              </Link>
               <p className="text-xs text-slate-500">O app abre na tela inicial do Jellyfin; ele não aceita abrir direto neste item.</p>
             </div>
           </div>
@@ -76,11 +81,11 @@ function CoverRow({ items }: { items: { key: string; title: string; sub?: string
   return (
     <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
       {items.map((i) => (
-        <a key={i.key} href={i.href} target="_blank" rel="noreferrer" className="w-28 shrink-0 sm:w-32">
+        <Link key={i.key} to={i.href} className="w-28 shrink-0 sm:w-32">
           <Poster src={i.cover} alt={i.title} />
           <p className="mt-1.5 truncate text-sm">{i.title}</p>
           <p className="truncate text-xs text-slate-500">{i.sub}</p>
-        </a>
+        </Link>
       ))}
     </div>
   )
@@ -90,29 +95,84 @@ function GamesRow() {
   const q = useQuery({ queryKey: ['games'], queryFn: () => api<Game[]>('/games/recent') })
   if (q.isError || (q.data && !q.data.length)) return null
   return (
-    <Section title="Jogos" action={<a href={portUrl(8790)} target="_blank" rel="noreferrer" className="text-sm text-brand-400 hover:text-brand-300">Playarr</a>}>
+    <Section title="Jogos" action={<Link to={inHub('playarr')} className="text-sm text-brand-400 hover:text-brand-300">Playarr</Link>}>
       {q.data ? (
-        <CoverRow items={q.data.map((g) => ({ key: String(g.id), title: g.name, sub: g.year, cover: g.cover, href: portUrl(8790) }))} />
+        <CoverRow items={q.data.map((g) => ({ key: String(g.id), title: g.name, sub: g.year, cover: g.cover, href: inHub('playarr') }))} />
       ) : <div className="h-52 animate-pulse rounded-xl bg-ink-800" />}
     </Section>
   )
 }
 
-function BooksRow() {
+function BooksRows() {
   const q = useQuery({ queryKey: ['books'], queryFn: () => api<Book[]>('/books/recent') })
   if (q.isError || (q.data && !q.data.length)) return null
+  const link = <Link to={inHub('novelarr')} className="text-sm text-brand-400 hover:text-brand-300">Novelarr</Link>
+  if (!q.data) return <div className="h-52 animate-pulse rounded-xl bg-ink-800" />
+  const row = (kind: Book['kind']) =>
+    q.data.filter((b) => b.kind === kind).map((b, n) => ({ key: `${kind}${n}`, title: b.title, sub: b.author, cover: b.cover, href: inHub('novelarr') }))
+  const livros = row('livro'), hqs = row('HQ')
   return (
-    <Section title="Livros e HQ" action={<a href={portUrl(8792)} target="_blank" rel="noreferrer" className="text-sm text-brand-400 hover:text-brand-300">Novelarr</a>}>
-      {q.data ? (
-        <CoverRow items={q.data.map((b, n) => ({ key: `${b.kind}${n}`, title: b.title, sub: b.kind === 'HQ' ? 'HQ' : b.author, cover: b.cover, href: portUrl(8792) }))} />
-      ) : <div className="h-52 animate-pulse rounded-xl bg-ink-800" />}
+    <>
+      {livros.length > 0 && <Section title="Livros" action={link}><CoverRow items={livros} /></Section>}
+      {hqs.length > 0 && <Section title="HQ" action={link}><CoverRow items={hqs} /></Section>}
+    </>
+  )
+}
+
+type Music = { albums: JfItem[]; playlists: JfItem[] }
+
+function MusicRows() {
+  const q = useQuery({ queryKey: ['music'], queryFn: () => api<Music>('/jellyfin/music') })
+  if (q.isError || !q.data) return null
+  const link = <Link to={inHub('aurral')} className="text-sm text-brand-400 hover:text-brand-300">Aurral</Link>
+  return (
+    <>
+      {q.data.playlists.length > 0 && <Section title="Playlists" action={link}><Row items={q.data.playlists} square /></Section>}
+      {q.data.albums.length > 0 && <Section title="Música adicionada" action={link}><Row items={q.data.albums} square /></Section>}
+    </>
+  )
+}
+
+// Um destaque de cada tipo: o filme/série mais recente, o último álbum, a última playlist, o último livro e a última HQ.
+function Featured() {
+  const recent = useQuery({ queryKey: ['recent'], queryFn: () => api<{ latest: JfItem[]; resume: JfItem[] }>('/jellyfin/recent') })
+  const music = useQuery({ queryKey: ['music'], queryFn: () => api<Music>('/jellyfin/music') })
+  const books = useQuery({ queryKey: ['books'], queryFn: () => api<Book[]>('/books/recent') })
+  const video = recent.data?.latest[0]
+  const album = music.data?.albums[0]
+  const pl = music.data?.playlists[0]
+  const livro = books.data?.find((b) => b.kind === 'livro')
+  const hq = books.data?.find((b) => b.kind === 'HQ')
+  const tiles = [
+    video && { label: video.type === 'Movie' ? 'Filme' : 'Série', title: video.series ?? video.name, img: video.image + '?w=500', to: jfHub(video.id) },
+    album && { label: 'Álbum', title: album.name, img: album.image + '?w=500', to: jfHub(album.id) },
+    pl && { label: 'Playlist', title: pl.name, img: pl.image + '?w=500', to: jfHub(pl.id) },
+    livro && { label: 'Livro', title: livro.title, img: livro.cover, to: inHub('novelarr') },
+    hq && { label: 'HQ', title: hq.title, img: hq.cover, to: inHub('novelarr') },
+  ].filter(Boolean) as { label: string; title: string; img: string | null; to: string }[]
+  if (!tiles.length) return null
+  return (
+    <Section title="Em destaque">
+      <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:grid sm:grid-cols-5 sm:overflow-visible">
+        {tiles.map((t) => (
+          <Link key={t.label} to={t.to} className="group relative w-40 shrink-0 overflow-hidden rounded-xl bg-ink-800 sm:w-auto">
+            {t.img
+              ? <img src={t.img} alt={t.title} className="aspect-square w-full object-cover transition group-hover:scale-105" />
+              : <div className="aspect-square w-full" />}
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-3 pt-10">
+              <span className="rounded bg-brand-500 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-ink-950">{t.label}</span>
+              <p className="mt-1 truncate text-sm font-medium">{t.title}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
     </Section>
   )
 }
 
 function MediaRows() {
   const q = useQuery({ queryKey: ['recent'], queryFn: () => api<{ latest: JfItem[]; resume: JfItem[] }>('/jellyfin/recent') })
-  if (q.isError) return <Empty>Jellyfin indisponível.</Empty>
+  if (q.isError) return <Empty>Não consegui falar com o Jellyfin agora.</Empty>
   if (!q.data) return <div className="h-56 animate-pulse rounded-xl bg-ink-800" />
   return (
     <div className="space-y-8">
@@ -201,12 +261,12 @@ function QuickLinks() {
     <Section title="Abrir">
       <div className="grid grid-cols-2 gap-2">
         {q.data?.filter((s) => s.group !== 'admin').map((s) => (
-          <a key={s.id} href={serviceUrl(s)} target="_blank" rel="noreferrer">
+          <Link key={s.id} to={inHub(s.id)}>
             <Card className="p-3 hover:border-brand-500">
               <p className="font-medium">{s.name}</p>
               <p className="text-xs text-slate-500">{s.desc}</p>
             </Card>
-          </a>
+          </Link>
         ))}
       </div>
     </Section>

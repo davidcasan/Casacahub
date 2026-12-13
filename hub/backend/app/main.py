@@ -29,8 +29,8 @@ async def get_json(url: str, headers: dict | None = None, params: dict | None = 
     return r.json()
 
 
-def jf_headers(token: str) -> dict:
-    return {"Authorization": f'{auth.JF_CLIENT}, Token="{token}"'}
+def jf_headers(me: Me) -> dict:
+    return {"Authorization": f'{auth.jf_client(me.sid)}, Token="{me.jf_token}"'}
 
 
 def seerr_headers(as_user: int | None = None) -> dict:
@@ -110,12 +110,30 @@ def _jf_item(i: dict) -> dict:
 
 @app.get("/api/jellyfin/recent")
 async def jf_recent(me: Me = Depends(current_user)):
-    h = jf_headers(me.jf_token)
+    h = jf_headers(me)
     latest, resume = await asyncio.gather(
-        get_json(f"{JF}/Users/{me.user_id}/Items/Latest", h, {"Limit": 18, "Fields": "ProductionYear"}),
+        get_json(f"{JF}/Users/{me.user_id}/Items/Latest", h, {"Limit": 18, "Fields": "ProductionYear", "IncludeItemTypes": "Movie,Series,Episode"}),
         get_json(f"{JF}/Users/{me.user_id}/Items/Resume", h, {"Limit": 12, "MediaTypes": "Video"}),
     )
     return {"latest": [_jf_item(i) for i in latest], "resume": [_jf_item(i) for i in resume.get("Items", [])]}
+
+
+@app.get("/api/jellyfin/music")
+async def jf_music(me: Me = Depends(current_user)):
+    h = jf_headers(me)
+    albums, playlists = await asyncio.gather(
+        get_json(f"{JF}/Users/{me.user_id}/Items/Latest", h, {"Limit": 18, "IncludeItemTypes": "MusicAlbum", "Fields": "ProductionYear"}),
+        get_json(f"{JF}/Users/{me.user_id}/Items", h, {"IncludeItemTypes": "Playlist", "Recursive": "true",
+                                                        "SortBy": "DateCreated", "SortOrder": "Descending", "Limit": 18,
+                                                        "Fields": "ChildCount"}),
+    )
+    def it(i, sub):
+        return {"id": i["Id"], "name": i.get("Name"), "type": i.get("Type"), "series": None,
+                "year": sub, "progress": None, "image": f"/api/jellyfin/image/{i['Id']}"}
+    return {
+        "albums": [it(a, a.get("AlbumArtist") or a.get("ProductionYear")) for a in albums],
+        "playlists": [it(p, f"{p.get('ChildCount') or 0} faixas") for p in playlists.get("Items", [])],
+    }
 
 
 @app.get("/api/jellyfin/image/{item_id}")
@@ -129,7 +147,7 @@ async def jf_image(item_id: str, w: int = 300, me: Me = Depends(current_user)):
 
 @app.get("/api/jellyfin/search")
 async def jf_search(q: str, me: Me = Depends(current_user)):
-    d = await get_json(f"{JF}/Users/{me.user_id}/Items", jf_headers(me.jf_token),
+    d = await get_json(f"{JF}/Users/{me.user_id}/Items", jf_headers(me),
                        {"searchTerm": q, "Recursive": "true", "Limit": 12,
                         "IncludeItemTypes": "Movie,Series,MusicAlbum,Book", "Fields": "ProductionYear"})
     return [_jf_item(i) for i in d.get("Items", [])]
@@ -347,7 +365,15 @@ async def novelarr_series_cover(series_id: str, me: Me = Depends(current_user)):
 
 # ------------------------------------------------------------------ frontend
 @app.exception_handler(httpx.HTTPError)
-async def upstream_error(_req, exc):
+async def upstream_error(req: Request, exc):
+    # Token do Jellyfin revogado/expirado: derruba a sessão do hub para pedir login de novo.
+    if isinstance(exc, httpx.HTTPStatusError) and exc.response.status_code == 401 and ":8096" in str(exc.request.url):
+        sid = req.cookies.get(auth.COOKIE)
+        if sid:
+            auth.drop(sid)
+        r = JSONResponse({"detail": "Sessão expirada, entre de novo"}, status_code=401)
+        r.delete_cookie(auth.COOKIE)
+        return r
     return JSONResponse({"detail": f"Serviço indisponível: {exc.__class__.__name__}"}, status_code=502)
 
 

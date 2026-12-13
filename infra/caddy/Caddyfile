@@ -42,3 +42,11 @@
 		reverse_proxy 127.0.0.1:8794
 	}
 }
+
+# Aurral manda X-Frame-Options/CSP que impedem abrir dentro do hub; nesta porta ele sai sem eles.
+:13001 {
+	reverse_proxy 127.0.0.1:3001 {
+		header_down -X-Frame-Options
+		header_down -Content-Security-Policy
+	}
+}

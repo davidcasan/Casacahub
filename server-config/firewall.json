@@ -798,5 +798,13 @@
         "Protocol": "TCP",
         "LocalPort": "80",
         "Program": "C:\\Users\\Casaca Server\\Apps\\caddy\\caddy.exe"
+    },
+    {
+        "Name": "CasacaHub Caddy (13001 Aurral)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "13001",
+        "Program": "C:\\Users\\Casaca Server\\Apps\\caddy\\caddy.exe"
     }
 ]

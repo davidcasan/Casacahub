@@ -112,3 +112,16 @@ export function jellyfinAppUrl(itemId: string): string {
 }
 
 export const portUrl = (port: number) => `${location.protocol}//${location.hostname}:${port}/`
+
+// Serviços que mandam X-Frame-Options: o Caddy os serve sem esse cabeçalho em outra porta.
+const FRAME_PORT: Record<number, number> = { 3001: 13001 }
+
+export function embedUrl(s: Pick<Service, 'path' | 'port'>): string {
+  if (s.path) return s.path
+  return portUrl(FRAME_PORT[s.port] ?? s.port)
+}
+
+/** Rota do hub que abre um serviço embutido (menu fixo), opcionalmente numa página específica. */
+export function inHub(id: string, url?: string): string {
+  return `/servicos/${id}` + (url ? `?url=${encodeURIComponent(url)}` : '')
+}
