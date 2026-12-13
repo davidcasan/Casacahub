@@ -2,7 +2,7 @@
 
 Servidor: CASACASERVER (Windows, 192.168.0.95), serviços nativos (sem Docker).
 
-## Fase 0 — NetBird (manual, 5 min)
+## Fase 0 — NetBird (manual, 5 min) ✅
 - [ ] Painel NetBird: desativar "Peer login expiration" ou aumentar o prazo.
 - [ ] Ou registrar o celular com **setup key** (não expira).
 - Instalação do app NetBird no Android sempre exige confirmação do usuário.
@@ -13,7 +13,7 @@ Servidor: CASACASERVER (Windows, 192.168.0.95), serviços nativos (sem Docker).
 - [ ] Remover/ajustar cabeçalhos `X-Frame-Options` / CSP para permitir iframe do hub.
 - Ver [infra/caddy/Caddyfile](../infra/caddy/Caddyfile).
 
-## Fase 2 — Backup, restauração e instalador
+## Fase 2 — Backup, restauração e instalador ✅
 1. Backup periódico (tarefa agendada): zips dos *arr, pasta de dados do Jellyfin, bancos SQLite, launchers.
 2. Reinstalar (winget/choco/releases oficiais), registrar serviços/tarefas, portas, firewall.
 3. Restaurar configuração.
