@@ -212,6 +212,21 @@
       "asset": "_windows_amd64\\.zip$",
       "dir": "{A}\\caddy",
       "check": "{A}\\caddy\\caddy.exe"
+    },
+    {
+      "name": "CasacaHub hub",
+      "type": "local",
+      "dir": "{A}\\CasacaHub\\hub",
+      "check": "{A}\\CasacaHub\\hub\\frontend\\dist\\index.html",
+      "venv": {
+        "python": "3.14",
+        "dir": "backend\\.venv",
+        "requirements": "backend\\requirements.txt"
+      },
+      "node": "{A}\\node2613",
+      "commands": [
+        "cd frontend && npm ci && npm run build"
+      ]
     }
   ]
 }

@@ -14,5 +14,6 @@
     "Playarr": "wscript.exe \"C:\\Users\\Casaca Server\\Apps\\Playarr-start.vbs\"",
     "Mylar3": "wscript.exe \"C:\\Users\\Casaca Server\\Apps\\Mylar3-start.vbs\"",
     "Novelarr": "wscript.exe \"C:\\CASACASERVER\\Novelarr\\Novelarr-start.vbs\"",
-    "Caddy": "wscript.exe \"C:\\Users\\Casaca Server\\Apps\\Caddy-start.vbs\""
+    "Caddy": "wscript.exe \"C:\\Users\\Casaca Server\\Apps\\Caddy-start.vbs\"",
+    "CasacaHub": "wscript.exe \"C:\\Users\\Casaca Server\\Apps\\CasacaHub-start.vbs\""
 }

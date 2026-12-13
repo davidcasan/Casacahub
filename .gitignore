@@ -2,3 +2,7 @@ data/
 .env
 node_modules/
 dist/
+
+# hub
+hub/backend/.venv/
+__pycache__/

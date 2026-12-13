@@ -37,10 +37,8 @@
 		}
 	}
 
-	# Página inicial (o hub da fase 3 entra aqui)
+	# Hub (backend FastAPI serve a API e o frontend)
 	handle {
-		root * "{$CASACAHUB_HUB}"
-		try_files {path} /index.html
-		file_server
+		reverse_proxy 127.0.0.1:8794
 	}
 }

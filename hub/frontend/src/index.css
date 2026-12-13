@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-ink-950: #07090e;
+  --color-ink-900: #0b0e14;
+  --color-ink-850: #10141c;
+  --color-ink-800: #151a24;
+  --color-ink-700: #1e2532;
+  --color-ink-600: #2b3445;
+  --color-brand-300: #f3b089;
+  --color-brand-400: #ec8f5c;
+  --color-brand-500: #e0703a;
+  --color-brand-600: #c75a26;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-ink-900 text-slate-200 antialiased;
+}
+
+::selection {
+  @apply bg-brand-500/40 text-white;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2b3445 transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

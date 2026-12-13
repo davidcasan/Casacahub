@@ -29,7 +29,9 @@ Guardar no repositório (pasta `server-config/`):
 
 Manifesto único dos serviços: [installer/services.json](../installer/services.json).
 
-## Fase 3 — Hub web próprio
+## Fase 3 — Hub web próprio (1ª versão no ar)
+No ar em http://192.168.0.95 (2026-12-13): login com a conta do Jellyfin; continuar assistindo, adicionados recentemente, pedidos (aprovar/recusar), busca + pedir, fila de downloads, legendas faltando, atualizações, status e UIs dos *arr embutidas. Código em `hub/` (FastAPI + React/Vite/Tailwind, porta 8794 atrás do Caddy).
+
 - Widgets via API: busca global, fila de downloads, adicionados recentemente, pedidos, legendas faltando.
 - Interface completa de cada serviço em iframe via proxy (uso avançado).
 - APIs a conferir: Aurral (lklynet/aurral). Novelarr é próprio (davidcasan/Novelarr, porta 8792): API sob nosso controle.

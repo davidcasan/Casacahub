@@ -1,0 +1,79 @@
+"""Login único: a conta do Jellyfin é a conta do hub.
+
+O login é validado no próprio Jellyfin. A sessão guarda o token do Jellyfin daquele usuário
+(para ver só a biblioteca dele) e se ele é administrador.
+"""
+from __future__ import annotations
+
+import secrets
+import sqlite3
+import time
+from dataclasses import dataclass
+
+import httpx
+from fastapi import Depends, HTTPException, Request, Response
+
+from .config import DATA, LOCAL
+
+COOKIE = "casacahub_session"
+TTL = 60 * 60 * 24 * 90  # 90 dias
+JF = f"{LOCAL}:8096"
+JF_CLIENT = 'MediaBrowser Client="CasacaHub", Device="CasacaHub", DeviceId="casacahub-hub", Version="1.0"'
+
+
+@dataclass
+class Me:
+    sid: str
+    user_id: str      # id do usuário no Jellyfin
+    name: str
+    is_admin: bool
+    jf_token: str
+
+
+def _db() -> sqlite3.Connection:
+    DATA.mkdir(parents=True, exist_ok=True)
+    c = sqlite3.connect(DATA / "hub.db")
+    c.execute("create table if not exists sessions (sid text primary key, user_id text, name text, is_admin int, jf_token text, expires int)")
+    return c
+
+
+async def login(username: str, password: str, response: Response) -> Me:
+    async with httpx.AsyncClient(timeout=15) as cl:
+        r = await cl.post(f"{JF}/Users/AuthenticateByName", json={"Username": username, "Pw": password},
+                          headers={"Authorization": JF_CLIENT})
+    if r.status_code != 200:
+        raise HTTPException(401, "Usuário ou senha inválidos")
+    d = r.json()
+    u = d["User"]
+    me = Me(secrets.token_urlsafe(32), u["Id"], u["Name"], bool(u.get("Policy", {}).get("IsAdministrator")), d["AccessToken"])
+    with _db() as c:
+        c.execute("delete from sessions where expires < ?", (int(time.time()),))
+        c.execute("insert into sessions values (?,?,?,?,?,?)",
+                  (me.sid, me.user_id, me.name, int(me.is_admin), me.jf_token, int(time.time()) + TTL))
+    response.set_cookie(COOKIE, me.sid, max_age=TTL, httponly=True, samesite="lax")
+    return me
+
+
+def logout(request: Request, response: Response) -> None:
+    sid = request.cookies.get(COOKIE)
+    if sid:
+        with _db() as c:
+            c.execute("delete from sessions where sid = ?", (sid,))
+    response.delete_cookie(COOKIE)
+
+
+def current_user(request: Request) -> Me:
+    sid = request.cookies.get(COOKIE)
+    if sid:
+        with _db() as c:
+            row = c.execute("select sid, user_id, name, is_admin, jf_token from sessions where sid = ? and expires > ?",
+                            (sid, int(time.time()))).fetchone()
+        if row:
+            return Me(row[0], row[1], row[2], bool(row[3]), row[4])
+    raise HTTPException(401, "Faça login")
+
+
+def require_admin(me: Me = Depends(current_user)) -> Me:
+    if not me.is_admin:
+        raise HTTPException(403, "Só administradores")
+    return me
