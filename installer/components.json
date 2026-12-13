@@ -1,38 +1,217 @@
 {
   "_doc": "Componentes do CASACASERVER com a versão que roda hoje. type: node-zip | github-zip | github-exe | winget | git | source-zip | python. check = arquivo que prova que está instalado. {A} = pasta Apps, {U} = perfil do usuário.",
   "components": [
-    { "name": "Python 3.13", "type": "python", "version": "3.13", "check": "{U}\\AppData\\Local\\Python\\pythoncore-3.13-64\\Lib\\os.py" },
-    { "name": "Python 3.14", "type": "python", "version": "3.14", "check": "{U}\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\os.py" },
-    { "name": "node22",   "type": "node-zip", "version": "22.23.5", "dir": "{A}\\node22",   "check": "{A}\\node22\\node.exe" },
-    { "name": "node26",   "type": "node-zip", "version": "26.12.1", "dir": "{A}\\node26",   "check": "{A}\\node26\\node.exe" },
-    { "name": "node2613", "type": "node-zip", "version": "26.13.1", "dir": "{A}\\node2613", "check": "{A}\\node2613\\node.exe" },
-    { "name": "Node.js (sistema)", "type": "node-msi", "version": "24.13.0", "admin": true, "check": "C:\\Program Files\\nodejs\\node.exe" },
-
-    { "name": "Radarr",   "type": "github-zip", "repo": "Radarr/Radarr",     "tag": "v7.0.3.10918", "asset": "windows-core-x64\\.zip$", "dir": "{A}\\Radarr",   "check": "{A}\\Radarr\\Radarr.exe" },
-    { "name": "Sonarr",   "type": "github-zip", "repo": "Sonarr/Sonarr",     "tag": "v4.0.20.3014", "asset": "win-x64\\.zip$",          "dir": "{A}\\Sonarr",   "check": "{A}\\Sonarr\\Sonarr.exe" },
-    { "name": "Prowlarr", "type": "github-zip", "repo": "Prowlarr/Prowlarr", "tag": "v3.1.0.5799",  "asset": "windows-core-x64\\.zip$", "dir": "{A}\\Prowlarr", "check": "{A}\\Prowlarr\\Prowlarr.exe" },
-    { "name": "FlareSolverr", "type": "github-zip", "repo": "FlareSolverr/FlareSolverr", "tag": "latest", "asset": "windows_x64\\.zip$", "dir": "{A}\\FlareSolverr", "check": "{A}\\FlareSolverr\\flaresolverr.exe" },
-    { "name": "slskd",    "type": "github-zip", "repo": "slskd/slskd",       "tag": "0.26.2",       "asset": "win-x64\\.zip$",          "dir": "{A}\\slskd",    "check": "{A}\\slskd\\slskd.exe" },
-    { "name": "Bazarr",   "type": "github-zip", "repo": "morpheus65535/bazarr", "tag": "v1.6.3",    "asset": "^bazarr\\.zip$",          "dir": "{A}\\Bazarr",   "check": "{A}\\Bazarr\\bazarr.py",
-      "venv": { "python": "3.13", "dir": "venv", "requirements": "requirements.txt" } },
-
-    { "name": "Jellyfin", "type": "web-exe", "index": "https://repo.jellyfin.org/files/server/windows/latest-stable/amd64/", "asset": "jellyfin_[0-9.]+_windows-x64\\.exe", "args": "/S", "admin": true,
+    {
+      "name": "Python 3.13",
+      "type": "python",
+      "version": "3.13",
+      "check": "{U}\\AppData\\Local\\Python\\pythoncore-3.13-64\\Lib\\os.py"
+    },
+    {
+      "name": "Python 3.14",
+      "type": "python",
+      "version": "3.14",
+      "check": "{U}\\AppData\\Local\\Python\\pythoncore-3.14-64\\Lib\\os.py"
+    },
+    {
+      "name": "node22",
+      "type": "node-zip",
+      "version": "22.23.5",
+      "dir": "{A}\\node22",
+      "check": "{A}\\node22\\node.exe"
+    },
+    {
+      "name": "node26",
+      "type": "node-zip",
+      "version": "26.12.1",
+      "dir": "{A}\\node26",
+      "check": "{A}\\node26\\node.exe"
+    },
+    {
+      "name": "node2613",
+      "type": "node-zip",
+      "version": "26.13.1",
+      "dir": "{A}\\node2613",
+      "check": "{A}\\node2613\\node.exe"
+    },
+    {
+      "name": "Node.js (sistema)",
+      "type": "node-msi",
+      "version": "24.13.0",
+      "admin": true,
+      "check": "C:\\Program Files\\nodejs\\node.exe"
+    },
+    {
+      "name": "Radarr",
+      "type": "github-zip",
+      "repo": "Radarr/Radarr",
+      "tag": "v7.0.3.10918",
+      "asset": "windows-core-x64\\.zip$",
+      "dir": "{A}\\Radarr",
+      "check": "{A}\\Radarr\\Radarr.exe"
+    },
+    {
+      "name": "Sonarr",
+      "type": "github-zip",
+      "repo": "Sonarr/Sonarr",
+      "tag": "v4.0.20.3014",
+      "asset": "win-x64\\.zip$",
+      "dir": "{A}\\Sonarr",
+      "check": "{A}\\Sonarr\\Sonarr.exe"
+    },
+    {
+      "name": "Prowlarr",
+      "type": "github-zip",
+      "repo": "Prowlarr/Prowlarr",
+      "tag": "v3.1.0.5799",
+      "asset": "windows-core-x64\\.zip$",
+      "dir": "{A}\\Prowlarr",
+      "check": "{A}\\Prowlarr\\Prowlarr.exe"
+    },
+    {
+      "name": "FlareSolverr",
+      "type": "github-zip",
+      "repo": "FlareSolverr/FlareSolverr",
+      "tag": "latest",
+      "asset": "windows_x64\\.zip$",
+      "dir": "{A}\\FlareSolverr",
+      "check": "{A}\\FlareSolverr\\flaresolverr.exe"
+    },
+    {
+      "name": "slskd",
+      "type": "github-zip",
+      "repo": "slskd/slskd",
+      "tag": "0.26.2",
+      "asset": "win-x64\\.zip$",
+      "dir": "{A}\\slskd",
+      "check": "{A}\\slskd\\slskd.exe"
+    },
+    {
+      "name": "Bazarr",
+      "type": "github-zip",
+      "repo": "morpheus65535/bazarr",
+      "tag": "v1.6.3",
+      "asset": "^bazarr\\.zip$",
+      "dir": "{A}\\Bazarr",
+      "check": "{A}\\Bazarr\\bazarr.py",
+      "venv": {
+        "python": "3.13",
+        "dir": "venv",
+        "requirements": "requirements.txt"
+      }
+    },
+    {
+      "name": "Jellyfin",
+      "type": "web-exe",
+      "index": "https://repo.jellyfin.org/files/server/windows/latest-stable/amd64/",
+      "asset": "jellyfin_[0-9.]+_windows-x64\\.exe",
+      "args": "/S",
+      "admin": true,
       "check": "C:\\Program Files\\Jellyfin\\Server\\jellyfin.exe",
-      "registry": { "key": "HKLM:\\SOFTWARE\\WOW6432Node\\Jellyfin\\Server", "values": { "DataFolder": "{U}\\Videos\\Jellyfin", "ServiceAccountType": "None" } } },
-    { "name": "qBittorrent", "type": "winget", "id": "qBittorrent.qBittorrent", "version": "5.3.1", "admin": true, "check": "C:\\Program Files\\qBittorrent\\qbittorrent.exe" },
-    { "name": "NetBird",     "type": "winget", "id": "Netbird.Netbird", "admin": true, "check": "C:\\Program Files\\Netbird\\netbird.exe" },
-
-    { "name": "Mylar3",   "type": "git", "url": "https://github.com/mylar3/mylar3.git", "dir": "{A}\\Mylar3", "check": "{A}\\Mylar3\\Mylar.py",
-      "venv": { "python": "3.13", "dir": "venv", "requirements": "requirements.txt" } },
-    { "name": "Seerr",    "type": "source-zip", "repo": "seerr-team/seerr", "tag": "v3.5.2", "dir": "{A}\\Seerr", "check": "{A}\\Seerr\\dist\\index.js",
-      "build": "{A}\\Seerr-build.ps1" },
-    { "name": "Aurral",   "type": "source-zip", "repo": "lklynet/aurral", "tag": "v3.4.0", "dir": "{A}\\Aurral", "check": "{A}\\Aurral\\backend\\server.ts",
-      "node": "{A}\\node2613", "commands": ["npm install -g pnpm --prefix \"{node}\"", "pnpm install --frozen-lockfile", "pnpm build"] },
-    { "name": "Playarr",  "type": "git", "url": "https://github.com/davidcasan/Playarr.git", "private": true, "dir": "{A}\\Playarr", "check": "{A}\\Playarr\\backend\\app\\main.py",
-      "venv": { "python": "3.14", "dir": ".venv", "requirements": "backend\\requirements.txt" } },
-    { "name": "Novelarr", "type": "git", "url": "https://github.com/davidcasan/Novelarr.git", "private": true, "dir": "C:\\CASACASERVER\\Novelarr", "check": "C:\\CASACASERVER\\Novelarr\\backend\\app\\main.py",
-      "venv": { "python": "3.14", "dir": ".venv", "requirements": "backend\\requirements.txt" } },
-    { "name": "EmulatorJS-Netplay", "type": "git", "url": "https://github.com/EmulatorJS/EmulatorJS-Netplay.git", "dir": "{A}\\EmulatorJS-Netplay", "check": "{A}\\EmulatorJS-Netplay\\server.js",
-      "extra": "server-config\\emulatorjs-netplay", "node": "C:\\Program Files\\nodejs", "commands": ["npm install --omit=dev"] }
+      "registry": {
+        "key": "HKLM:\\SOFTWARE\\WOW6432Node\\Jellyfin\\Server",
+        "values": {
+          "DataFolder": "{U}\\Videos\\Jellyfin",
+          "ServiceAccountType": "None"
+        }
+      }
+    },
+    {
+      "name": "qBittorrent",
+      "type": "winget",
+      "id": "qBittorrent.qBittorrent",
+      "version": "5.3.1",
+      "admin": true,
+      "check": "C:\\Program Files\\qBittorrent\\qbittorrent.exe"
+    },
+    {
+      "name": "NetBird",
+      "type": "winget",
+      "id": "Netbird.Netbird",
+      "admin": true,
+      "check": "C:\\Program Files\\Netbird\\netbird.exe"
+    },
+    {
+      "name": "Mylar3",
+      "type": "git",
+      "url": "https://github.com/mylar3/mylar3.git",
+      "dir": "{A}\\Mylar3",
+      "check": "{A}\\Mylar3\\Mylar.py",
+      "venv": {
+        "python": "3.13",
+        "dir": "venv",
+        "requirements": "requirements.txt"
+      }
+    },
+    {
+      "name": "Seerr",
+      "type": "source-zip",
+      "repo": "seerr-team/seerr",
+      "tag": "v3.5.2",
+      "dir": "{A}\\Seerr",
+      "check": "{A}\\Seerr\\dist\\index.js",
+      "build": "{A}\\Seerr-build.ps1"
+    },
+    {
+      "name": "Aurral",
+      "type": "source-zip",
+      "repo": "lklynet/aurral",
+      "tag": "v3.4.0",
+      "dir": "{A}\\Aurral",
+      "check": "{A}\\Aurral\\backend\\server.ts",
+      "node": "{A}\\node2613",
+      "commands": [
+        "npm install -g pnpm --prefix \"{node}\"",
+        "pnpm install --frozen-lockfile",
+        "pnpm build"
+      ]
+    },
+    {
+      "name": "Playarr",
+      "type": "git",
+      "url": "https://github.com/davidcasan/Playarr.git",
+      "private": true,
+      "dir": "{A}\\Playarr",
+      "check": "{A}\\Playarr\\backend\\app\\main.py",
+      "venv": {
+        "python": "3.14",
+        "dir": ".venv",
+        "requirements": "backend\\requirements.txt"
+      }
+    },
+    {
+      "name": "Novelarr",
+      "type": "git",
+      "url": "https://github.com/davidcasan/Novelarr.git",
+      "private": true,
+      "dir": "C:\\CASACASERVER\\Novelarr",
+      "check": "C:\\CASACASERVER\\Novelarr\\backend\\app\\main.py",
+      "venv": {
+        "python": "3.14",
+        "dir": ".venv",
+        "requirements": "backend\\requirements.txt"
+      }
+    },
+    {
+      "name": "EmulatorJS-Netplay",
+      "type": "git",
+      "url": "https://github.com/EmulatorJS/EmulatorJS-Netplay.git",
+      "dir": "{A}\\EmulatorJS-Netplay",
+      "check": "{A}\\EmulatorJS-Netplay\\server.js",
+      "extra": "server-config\\emulatorjs-netplay",
+      "node": "C:\\Program Files\\nodejs",
+      "commands": [
+        "npm install --omit=dev"
+      ]
+    },
+    {
+      "name": "Caddy",
+      "type": "github-zip",
+      "repo": "caddyserver/caddy",
+      "tag": "v2.11.9",
+      "asset": "_windows_amd64\\.zip$",
+      "dir": "{A}\\caddy",
+      "check": "{A}\\caddy\\caddy.exe"
+    }
   ]
 }

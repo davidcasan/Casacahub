@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CasacaHub</title>
+<style>
+  :root { color-scheme: dark; --bg:#0f1115; --card:#181b22; --line:#262a33; --txt:#e8eaef; --mut:#8b92a1; --acc:#e0703a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--txt); }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); margin: 28px 0 10px; font-weight: 600; }
+  p.sub { color: var(--mut); margin: 0 0 8px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  a.card { display:block; padding: 14px 16px; background: var(--card); border:1px solid var(--line); border-radius: 10px; color: inherit; text-decoration: none; }
+  a.card:hover { border-color: var(--acc); }
+  .name { font-weight: 600; }
+  .desc { color: var(--mut); font-size: 13px; margin-top: 2px; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#555; margin-right:8px; vertical-align: 1px; }
+  .dot.up { background:#3fb950; } .dot.down { background:#f85149; }
+</style>
+</head>
+<body>
+<main>
+  <h1>CasacaHub</h1>
+  <p class="sub">Página provisória. O hub com busca, fila e pedidos vem na próxima fase.</p>
+  <div id="groups"></div>
+</main>
+<script>
+  // path: atrás do proxy (mesma porta). port: serviço na porta própria.
+  const groups = [
+    ["Assistir e pedir", [
+      { n: "Jellyfin", d: "Filmes, séries e música", port: 8096 },
+      { n: "Seerr", d: "Pedir filmes e séries", port: 5055 },
+      { n: "Aurral", d: "Música", port: 3001 },
+    ]],
+    ["Jogos e leitura", [
+      { n: "Playarr", d: "Jogos e emuladores", port: 8790 },
+      { n: "Novelarr", d: "Livros e HQ", port: 8792 },
+    ]],
+    ["Automação", [
+      { n: "Radarr", d: "Filmes", path: "/radarr/" },
+      { n: "Sonarr", d: "Séries", path: "/sonarr/" },
+      { n: "Prowlarr", d: "Indexadores", path: "/prowlarr/" },
+      { n: "Bazarr", d: "Legendas", path: "/bazarr/" },
+      { n: "qBittorrent", d: "Downloads", path: "/qbit/" },
+      { n: "Mylar3", d: "Quadrinhos", port: 8090 },
+      { n: "slskd", d: "Soulseek", port: 5030 },
+    ]],
+  ];
+  const host = location.hostname;
+  const url = s => s.path ? s.path : `${location.protocol}//${host}:${s.port}/`;
+  const root = document.getElementById("groups");
+  for (const [title, items] of groups) {
+    const h = document.createElement("h2"); h.textContent = title; root.append(h);
+    const g = document.createElement("div"); g.className = "grid"; root.append(g);
+    for (const s of items) {
+      const a = document.createElement("a"); a.className = "card"; a.href = url(s);
+      a.innerHTML = `<div class="name"><span class="dot"></span>${s.n}</div><div class="desc">${s.d}</div>`;
+      g.append(a);
+      // status simples: só dá para medir o que está atrás do proxy (mesma origem)
+      if (s.path) fetch(s.path, { method: "HEAD", redirect: "manual" })
+        .then(r => a.querySelector(".dot").classList.add(r.status < 500 ? "up" : "down"))
+        .catch(() => a.querySelector(".dot").classList.add("down"));
+    }
+  }
+</script>
+</body>
+</html>

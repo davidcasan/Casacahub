@@ -1,794 +1,802 @@
-﻿[
-    {
-        "Name":  "Firefox (C:\\Program Files\\Mozilla Firefox)",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
+[
+    {
+        "Name": "Firefox (C:\\Program Files\\Mozilla Firefox)",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
     },
-    {
-        "Name":  "Firefox (C:\\Program Files\\Mozilla Firefox)",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
+    {
+        "Name": "Firefox (C:\\Program Files\\Mozilla Firefox)",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\Program Files\\Mozilla Firefox\\firefox.exe"
     },
-    {
-        "Name":  "zomboidservermanager(1).exe",
-        "Action":  "Allow",
-        "Profile":  "Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\downloads\\zomboidservermanager(1).exe"
+    {
+        "Name": "zomboidservermanager(1).exe",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\downloads\\zomboidservermanager(1).exe"
     },
-    {
-        "Name":  "zomboidservermanager(1).exe",
-        "Action":  "Allow",
-        "Profile":  "Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\downloads\\zomboidservermanager(1).exe"
+    {
+        "Name": "zomboidservermanager(1).exe",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\downloads\\zomboidservermanager(1).exe"
     },
-    {
-        "Name":  "Parsec",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "Any",
-        "LocalPort":  "Any",
-        "Program":  "C:\\Program Files\\Parsec\\parsecd.exe"
+    {
+        "Name": "Parsec",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "Any",
+        "LocalPort": "Any",
+        "Program": "C:\\Program Files\\Parsec\\parsecd.exe"
     },
-    {
-        "Name":  "python.exe",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.14-64\\python.exe"
+    {
+        "Name": "python.exe",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.14-64\\python.exe"
     },
-    {
-        "Name":  "python.exe",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.14-64\\python.exe"
+    {
+        "Name": "python.exe",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.14-64\\python.exe"
     },
-    {
-        "Name":  "Zulu Platform x64 Architecture",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\pzserver-b42\\jre64\\bin\\java.exe"
+    {
+        "Name": "Zulu Platform x64 Architecture",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\pzserver-b42\\jre64\\bin\\java.exe"
     },
-    {
-        "Name":  "Zulu Platform x64 Architecture",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\pzserver-b42\\jre64\\bin\\java.exe"
+    {
+        "Name": "Zulu Platform x64 Architecture",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\pzserver-b42\\jre64\\bin\\java.exe"
     },
-    {
-        "Name":  "ZomboidServerManager",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\zomboidservermanager\\bin\\debug\\net8.0-windows\\zomboidservermanager.exe"
+    {
+        "Name": "ZomboidServerManager",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\zomboidservermanager\\bin\\debug\\net8.0-windows\\zomboidservermanager.exe"
     },
-    {
-        "Name":  "ZomboidServerManager",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\zomboidservermanager\\bin\\debug\\net8.0-windows\\zomboidservermanager.exe"
+    {
+        "Name": "ZomboidServerManager",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\zomboidservermanager\\bin\\debug\\net8.0-windows\\zomboidservermanager.exe"
     },
-    {
-        "Name":  "ZomboidServerManager",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\net8.0-windows\\zomboidservermanager.exe"
+    {
+        "Name": "ZomboidServerManager",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\net8.0-windows\\zomboidservermanager.exe"
     },
-    {
-        "Name":  "ZomboidServerManager",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\net8.0-windows\\zomboidservermanager.exe"
+    {
+        "Name": "ZomboidServerManager",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\net8.0-windows\\zomboidservermanager.exe"
     },
-    {
-        "Name":  "ZomboidServerManager",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\zomboidservermanager\\zomboidservermanager.exe"
+    {
+        "Name": "ZomboidServerManager",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\zomboidservermanager\\zomboidservermanager.exe"
     },
-    {
-        "Name":  "ZomboidServerManager",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\zomboidservermanager\\zomboidservermanager.exe"
+    {
+        "Name": "ZomboidServerManager",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\zomboidservermanager\\zomboidservermanager.exe"
     },
-    {
-        "Name":  "12666 tcp in",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "12666",
-        "Program":  "Any"
+    {
+        "Name": "12666 tcp in",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "12666",
+        "Program": "Any"
     },
-    {
-        "Name":  "12666 udpin",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "UDP",
-        "LocalPort":  "12666",
-        "Program":  "Any"
+    {
+        "Name": "12666 udpin",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "UDP",
+        "LocalPort": "12666",
+        "Program": "Any"
     },
-    {
-        "Name":  "11666in",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "11666",
-        "Program":  "Any"
+    {
+        "Name": "11666in",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "11666",
+        "Program": "Any"
     },
-    {
-        "Name":  "SSH 11666",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "11666",
-        "Program":  "Any"
+    {
+        "Name": "SSH 11666",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "11666",
+        "Program": "Any"
     },
-    {
-        "Name":  "Dark Kitchen - porta 80 (Caddy)",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "80",
-        "Program":  "C:\\CASACASERVER\\darkkitchen\\caddy\\caddy.exe"
+    {
+        "Name": "Dark Kitchen - porta 80 (Caddy)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "80",
+        "Program": "C:\\CASACASERVER\\darkkitchen\\caddy\\caddy.exe"
     },
-    {
-        "Name":  "Dark Kitchen - porta 443 (Caddy)",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "443",
-        "Program":  "C:\\CASACASERVER\\darkkitchen\\caddy\\caddy.exe"
+    {
+        "Name": "Dark Kitchen - porta 443 (Caddy)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "443",
+        "Program": "C:\\CASACASERVER\\darkkitchen\\caddy\\caddy.exe"
     },
-    {
-        "Name":  "80",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "80",
-        "Program":  "Any"
+    {
+        "Name": "80",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "80",
+        "Program": "Any"
     },
-    {
-        "Name":  "443",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "443",
-        "Program":  "Any"
+    {
+        "Name": "443",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "443",
+        "Program": "Any"
     },
-    {
-        "Name":  "Node.js JavaScript Runtime",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\program files\\nodejs\\node.exe"
+    {
+        "Name": "Node.js JavaScript Runtime",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\program files\\nodejs\\node.exe"
     },
-    {
-        "Name":  "Node.js JavaScript Runtime",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\program files\\nodejs\\node.exe"
+    {
+        "Name": "Node.js JavaScript Runtime",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\program files\\nodejs\\node.exe"
     },
-    {
-        "Name":  "666",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "666",
-        "Program":  "Any"
+    {
+        "Name": "666",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "666",
+        "Program": "Any"
     },
-    {
-        "Name":  "7880",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "7880",
-        "Program":  "Any"
+    {
+        "Name": "7880",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "7880",
+        "Program": "Any"
     },
-    {
-        "Name":  "7881",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "7881",
-        "Program":  "Any"
+    {
+        "Name": "7881",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "7881",
+        "Program": "Any"
     },
-    {
-        "Name":  "50000",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "UDP",
-        "LocalPort":  "50000-50100",
-        "Program":  "Any"
+    {
+        "Name": "50000",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "UDP",
+        "LocalPort": "50000-50100",
+        "Program": "Any"
     },
-    {
-        "Name":  "Concord externo TCP",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "666,7880,7881",
-        "Program":  "Any"
+    {
+        "Name": "Concord externo TCP",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "666,7880,7881",
+        "Program": "Any"
     },
-    {
-        "Name":  "Concord externo UDP",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "UDP",
-        "LocalPort":  "50000-50100",
-        "Program":  "Any"
+    {
+        "Name": "Concord externo UDP",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "UDP",
+        "LocalPort": "50000-50100",
+        "Program": "Any"
     },
-    {
-        "Name":  "cloudflared",
-        "Action":  "Block",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\cancer2000\\tools\\cloudflared.exe"
+    {
+        "Name": "cloudflared",
+        "Action": "Block",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\cancer2000\\tools\\cloudflared.exe"
     },
-    {
-        "Name":  "cloudflared",
-        "Action":  "Block",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\cancer2000\\tools\\cloudflared.exe"
+    {
+        "Name": "cloudflared",
+        "Action": "Block",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\cancer2000\\tools\\cloudflared.exe"
     },
-    {
-        "Name":  "qBittorrent",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\Program Files\\qBittorrent\\qbittorrent.exe"
+    {
+        "Name": "qBittorrent",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\Program Files\\qBittorrent\\qbittorrent.exe"
     },
-    {
-        "Name":  "qBittorrent",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\Program Files\\qBittorrent\\qbittorrent.exe"
+    {
+        "Name": "qBittorrent",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\Program Files\\qBittorrent\\qbittorrent.exe"
     },
-    {
-        "Name":  "cloudflared",
-        "Action":  "Allow",
-        "Profile":  "Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\cancer2000\\tools\\cloudflared.exe"
+    {
+        "Name": "cloudflared",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\cancer2000\\tools\\cloudflared.exe"
     },
-    {
-        "Name":  "cloudflared",
-        "Action":  "Allow",
-        "Profile":  "Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\cancer2000\\tools\\cloudflared.exe"
+    {
+        "Name": "cloudflared",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\cancer2000\\tools\\cloudflared.exe"
     },
-    {
-        "Name":  "Jellyfin.Server",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\program files\\jellyfin\\server\\jellyfin.exe"
+    {
+        "Name": "Jellyfin.Server",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\program files\\jellyfin\\server\\jellyfin.exe"
     },
-    {
-        "Name":  "Jellyfin.Server",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\program files\\jellyfin\\server\\jellyfin.exe"
+    {
+        "Name": "Jellyfin.Server",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\program files\\jellyfin\\server\\jellyfin.exe"
     },
-    {
-        "Name":  "cloudflared",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\gabbay\\tools\\cloudflared.exe"
+    {
+        "Name": "cloudflared",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\gabbay\\tools\\cloudflared.exe"
     },
-    {
-        "Name":  "cloudflared",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\gabbay\\tools\\cloudflared.exe"
+    {
+        "Name": "cloudflared",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\gabbay\\tools\\cloudflared.exe"
     },
-    {
-        "Name":  "Concord 10666 TCP",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "10666,10667,10668",
-        "Program":  "Any"
+    {
+        "Name": "Concord 10666 TCP",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "10666,10667,10668",
+        "Program": "Any"
     },
-    {
-        "Name":  "Concord 10666 UDP",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "UDP",
-        "LocalPort":  "10670-10770",
-        "Program":  "Any"
+    {
+        "Name": "Concord 10666 UDP",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "UDP",
+        "LocalPort": "10670-10770",
+        "Program": "Any"
     },
-    {
-        "Name":  "cloudflared",
-        "Action":  "Allow",
-        "Profile":  "Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\gabbay\\tools\\cloudflared.exe"
+    {
+        "Name": "cloudflared",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\gabbay\\tools\\cloudflared.exe"
     },
-    {
-        "Name":  "cloudflared",
-        "Action":  "Allow",
-        "Profile":  "Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\casacaserver\\gabbay\\tools\\cloudflared.exe"
+    {
+        "Name": "cloudflared",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\casacaserver\\gabbay\\tools\\cloudflared.exe"
     },
-    {
-        "Name":  "Jellyfin via NetBird",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "8096",
-        "Program":  "C:\\Program Files\\Jellyfin\\Server\\jellyfin.exe"
+    {
+        "Name": "Jellyfin via NetBird",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "8096",
+        "Program": "C:\\Program Files\\Jellyfin\\Server\\jellyfin.exe"
     },
-    {
-        "Name":  "OpenSSH (NetBird)",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "22",
-        "Program":  "Any"
+    {
+        "Name": "OpenSSH (NetBird)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "22",
+        "Program": "Any"
     },
-    {
-        "Name":  "NzbDrone",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "9696",
-        "Program":  "Any"
+    {
+        "Name": "NzbDrone",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "9696",
+        "Program": "Any"
     },
-    {
-        "Name":  "NzbDrone",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "7878",
-        "Program":  "Any"
+    {
+        "Name": "NzbDrone",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "7878",
+        "Program": "Any"
     },
-    {
-        "Name":  "NzbDrone",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "8989",
-        "Program":  "Any"
+    {
+        "Name": "NzbDrone",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "8989",
+        "Program": "Any"
     },
-    {
-        "Name":  "HNS Container Networking - ICS DNS (TCP-In) - DC04F7C7-BC10-4069-B95F-FD16CE49ED2B - 0",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "53",
-        "Program":  "%SystemRoot%\\system32\\svchost.exe"
+    {
+        "Name": "HNS Container Networking - ICS DNS (TCP-In) - DC04F7C7-BC10-4069-B95F-FD16CE49ED2B - 0",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "53",
+        "Program": "%SystemRoot%\\system32\\svchost.exe"
     },
-    {
-        "Name":  "HNS Container Networking - DNS (UDP-In) - DC04F7C7-BC10-4069-B95F-FD16CE49ED2B - 0",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "UDP",
-        "LocalPort":  "53",
-        "Program":  "Any"
+    {
+        "Name": "HNS Container Networking - DNS (UDP-In) - DC04F7C7-BC10-4069-B95F-FD16CE49ED2B - 0",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "UDP",
+        "LocalPort": "53",
+        "Program": "Any"
     },
-    {
-        "Name":  "flaresolverr",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\programdata\\flaresolverr\\flaresolverr.exe"
+    {
+        "Name": "flaresolverr",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\programdata\\flaresolverr\\flaresolverr.exe"
     },
-    {
-        "Name":  "flaresolverr",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\programdata\\flaresolverr\\flaresolverr.exe"
+    {
+        "Name": "flaresolverr",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\programdata\\flaresolverr\\flaresolverr.exe"
     },
-    {
-        "Name":  "flaresolverr",
-        "Action":  "Block",
-        "Profile":  "Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\programdata\\flaresolverr\\flaresolverr.exe"
+    {
+        "Name": "flaresolverr",
+        "Action": "Block",
+        "Profile": "Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\programdata\\flaresolverr\\flaresolverr.exe"
     },
-    {
-        "Name":  "flaresolverr",
-        "Action":  "Block",
-        "Profile":  "Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\programdata\\flaresolverr\\flaresolverr.exe"
+    {
+        "Name": "flaresolverr",
+        "Action": "Block",
+        "Profile": "Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\programdata\\flaresolverr\\flaresolverr.exe"
     },
-    {
-        "Name":  "Chromium",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\programdata\\flaresolverr\\_internal\\chrome\\chrome.exe"
+    {
+        "Name": "Chromium",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\programdata\\flaresolverr\\_internal\\chrome\\chrome.exe"
     },
-    {
-        "Name":  "Chromium",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\programdata\\flaresolverr\\_internal\\chrome\\chrome.exe"
+    {
+        "Name": "Chromium",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\programdata\\flaresolverr\\_internal\\chrome\\chrome.exe"
     },
-    {
-        "Name":  "Chromium",
-        "Action":  "Block",
-        "Profile":  "Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\programdata\\flaresolverr\\_internal\\chrome\\chrome.exe"
+    {
+        "Name": "Chromium",
+        "Action": "Block",
+        "Profile": "Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\programdata\\flaresolverr\\_internal\\chrome\\chrome.exe"
     },
-    {
-        "Name":  "Chromium",
-        "Action":  "Block",
-        "Profile":  "Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\programdata\\flaresolverr\\_internal\\chrome\\chrome.exe"
+    {
+        "Name": "Chromium",
+        "Action": "Block",
+        "Profile": "Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\programdata\\flaresolverr\\_internal\\chrome\\chrome.exe"
     },
-    {
-        "Name":  "Node.js JavaScript Runtime",
-        "Action":  "Allow",
-        "Profile":  "Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\program files\\nodejs\\node.exe"
+    {
+        "Name": "Node.js JavaScript Runtime",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\program files\\nodejs\\node.exe"
     },
-    {
-        "Name":  "Node.js JavaScript Runtime",
-        "Action":  "Allow",
-        "Profile":  "Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\program files\\nodejs\\node.exe"
+    {
+        "Name": "Node.js JavaScript Runtime",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\program files\\nodejs\\node.exe"
     },
-    {
-        "Name":  "python.exe",
-        "Action":  "Allow",
-        "Profile":  "Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.14-64\\python.exe"
+    {
+        "Name": "python.exe",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.14-64\\python.exe"
     },
-    {
-        "Name":  "python.exe",
-        "Action":  "Allow",
-        "Profile":  "Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.14-64\\python.exe"
+    {
+        "Name": "python.exe",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.14-64\\python.exe"
     },
-    {
-        "Name":  "node.exe",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\apps\\node22\\node.exe"
+    {
+        "Name": "node.exe",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\apps\\node22\\node.exe"
     },
-    {
-        "Name":  "node.exe",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\apps\\node22\\node.exe"
+    {
+        "Name": "node.exe",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\apps\\node22\\node.exe"
     },
-    {
-        "Name":  "flaresolverr.exe",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\apps\\flaresolverr\\flaresolverr.exe"
+    {
+        "Name": "flaresolverr.exe",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\apps\\flaresolverr\\flaresolverr.exe"
     },
-    {
-        "Name":  "flaresolverr.exe",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\apps\\flaresolverr\\flaresolverr.exe"
+    {
+        "Name": "flaresolverr.exe",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\apps\\flaresolverr\\flaresolverr.exe"
     },
-    {
-        "Name":  "flaresolverr.exe",
-        "Action":  "Block",
-        "Profile":  "Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\apps\\flaresolverr\\flaresolverr.exe"
+    {
+        "Name": "flaresolverr.exe",
+        "Action": "Block",
+        "Profile": "Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\apps\\flaresolverr\\flaresolverr.exe"
     },
-    {
-        "Name":  "flaresolverr.exe",
-        "Action":  "Block",
-        "Profile":  "Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\apps\\flaresolverr\\flaresolverr.exe"
+    {
+        "Name": "flaresolverr.exe",
+        "Action": "Block",
+        "Profile": "Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\apps\\flaresolverr\\flaresolverr.exe"
     },
-    {
-        "Name":  "chrome.exe",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\apps\\flaresolverr\\_internal\\chrome\\chrome.exe"
+    {
+        "Name": "chrome.exe",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\apps\\flaresolverr\\_internal\\chrome\\chrome.exe"
     },
-    {
-        "Name":  "chrome.exe",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\apps\\flaresolverr\\_internal\\chrome\\chrome.exe"
+    {
+        "Name": "chrome.exe",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\apps\\flaresolverr\\_internal\\chrome\\chrome.exe"
     },
-    {
-        "Name":  "chrome.exe",
-        "Action":  "Block",
-        "Profile":  "Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\apps\\flaresolverr\\_internal\\chrome\\chrome.exe"
+    {
+        "Name": "chrome.exe",
+        "Action": "Block",
+        "Profile": "Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\apps\\flaresolverr\\_internal\\chrome\\chrome.exe"
     },
-    {
-        "Name":  "chrome.exe",
-        "Action":  "Block",
-        "Profile":  "Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\apps\\flaresolverr\\_internal\\chrome\\chrome.exe"
+    {
+        "Name": "chrome.exe",
+        "Action": "Block",
+        "Profile": "Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\apps\\flaresolverr\\_internal\\chrome\\chrome.exe"
     },
-    {
-        "Name":  "python.exe",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.13-64\\python.exe"
+    {
+        "Name": "python.exe",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.13-64\\python.exe"
     },
-    {
-        "Name":  "python.exe",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.13-64\\python.exe"
+    {
+        "Name": "python.exe",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.13-64\\python.exe"
     },
-    {
-        "Name":  "python.exe",
-        "Action":  "Block",
-        "Profile":  "Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.13-64\\python.exe"
+    {
+        "Name": "python.exe",
+        "Action": "Block",
+        "Profile": "Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.13-64\\python.exe"
     },
-    {
-        "Name":  "python.exe",
-        "Action":  "Block",
-        "Profile":  "Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.13-64\\python.exe"
+    {
+        "Name": "python.exe",
+        "Action": "Block",
+        "Profile": "Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\appdata\\local\\python\\pythoncore-3.13-64\\python.exe"
     },
-    {
-        "Name":  "qBittorrent",
-        "Action":  "Allow",
-        "Profile":  "Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\Program Files\\qBittorrent\\qbittorrent.exe"
+    {
+        "Name": "qBittorrent",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\Program Files\\qBittorrent\\qbittorrent.exe"
     },
-    {
-        "Name":  "qBittorrent",
-        "Action":  "Allow",
-        "Profile":  "Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\Program Files\\qBittorrent\\qbittorrent.exe"
+    {
+        "Name": "qBittorrent",
+        "Action": "Allow",
+        "Profile": "Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\Program Files\\qBittorrent\\qbittorrent.exe"
     },
-    {
-        "Name":  "Aurral (3001)",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "3001",
-        "Program":  "C:\\Users\\Casaca Server\\Apps\\node26\\node.exe"
+    {
+        "Name": "Aurral (3001)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "3001",
+        "Program": "C:\\Users\\Casaca Server\\Apps\\node26\\node.exe"
     },
-    {
-        "Name":  "slskd web (5030)",
-        "Action":  "Allow",
-        "Profile":  "Private",
-        "Protocol":  "TCP",
-        "LocalPort":  "5030",
-        "Program":  "C:\\Users\\Casaca Server\\Apps\\slskd\\slskd.exe"
+    {
+        "Name": "slskd web (5030)",
+        "Action": "Allow",
+        "Profile": "Private",
+        "Protocol": "TCP",
+        "LocalPort": "5030",
+        "Program": "C:\\Users\\Casaca Server\\Apps\\slskd\\slskd.exe"
     },
-    {
-        "Name":  "slskd Soulseek (50300)",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "50300",
-        "Program":  "C:\\Users\\Casaca Server\\Apps\\slskd\\slskd.exe"
+    {
+        "Name": "slskd Soulseek (50300)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "50300",
+        "Program": "C:\\Users\\Casaca Server\\Apps\\slskd\\slskd.exe"
     },
-    {
-        "Name":  "Logi Plugin Service",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "Any",
-        "LocalPort":  "Any",
-        "Program":  "C:\\Program Files\\Logi\\LogiPluginService\\LogiPluginService.exe"
+    {
+        "Name": "Logi Plugin Service",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "Any",
+        "LocalPort": "Any",
+        "Program": "C:\\Program Files\\Logi\\LogiPluginService\\LogiPluginService.exe"
     },
-    {
-        "Name":  "Logi Options+ Agent",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "Any",
-        "LocalPort":  "Any",
-        "Program":  "C:\\Program Files\\LogiOptionsPlus\\logioptionsplus_agent.exe"
+    {
+        "Name": "Logi Options+ Agent",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "Any",
+        "LocalPort": "Any",
+        "Program": "C:\\Program Files\\LogiOptionsPlus\\logioptionsplus_agent.exe"
     },
-    {
-        "Name":  "Logi Options+ Voice",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "Any",
-        "LocalPort":  "Any",
-        "Program":  "C:\\Program Files\\LogiOptionsPlus\\logivoice\\logioptionsplus_logivoice.exe"
+    {
+        "Name": "Logi Options+ Voice",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "Any",
+        "LocalPort": "Any",
+        "Program": "C:\\Program Files\\LogiOptionsPlus\\logivoice\\logioptionsplus_logivoice.exe"
     },
-    {
-        "Name":  "Logi Options+ Updater",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "Any",
-        "LocalPort":  "Any",
-        "Program":  "C:\\Program Files\\LogiOptionsPlus\\logioptionsplus_updater.exe"
-    },
-    {
-        "Name":  "SSH (LAN)",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "22",
-        "Program":  "Any"
-    },
-    {
-        "Name":  "Playarr (8790)",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "8790",
-        "Program":  "Any"
-    },
-    {
-        "Name":  "Playarr Netplay (8791)",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "8791",
-        "Program":  "Any"
-    },
-    {
-        "Name":  "Netbird",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "Any",
-        "LocalPort":  "Any",
-        "Program":  "Any"
-    },
-    {
-        "Name":  "Netbird-v6",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "Any",
-        "LocalPort":  "Any",
-        "Program":  "Any"
-    },
-    {
-        "Name":  "Mylar3 (8090)",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "8090",
-        "Program":  "Any"
-    },
-    {
-        "Name":  "Novelarr (8792)",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "8792",
-        "Program":  "Any"
-    },
-    {
-        "Name":  "VLC media player",
-        "Action":  "Block",
-        "Profile":  "Private, Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\program files (x86)\\videolan\\vlc\\vlc.exe"
-    },
-    {
-        "Name":  "VLC media player",
-        "Action":  "Block",
-        "Profile":  "Private, Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\program files (x86)\\videolan\\vlc\\vlc.exe"
-    },
-    {
-        "Name":  "Seerr (5055)",
-        "Action":  "Allow",
-        "Profile":  "Any",
-        "Protocol":  "TCP",
-        "LocalPort":  "5055",
-        "Program":  "C:\\Users\\Casaca Server\\Apps\\node22\\node.exe"
-    },
-    {
-        "Name":  "node.exe",
-        "Action":  "Block",
-        "Profile":  "Private, Public",
-        "Protocol":  "TCP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\apps\\node2613\\node.exe"
-    },
-    {
-        "Name":  "node.exe",
-        "Action":  "Block",
-        "Profile":  "Private, Public",
-        "Protocol":  "UDP",
-        "LocalPort":  "Any",
-        "Program":  "C:\\users\\casaca server\\apps\\node2613\\node.exe"
+    {
+        "Name": "Logi Options+ Updater",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "Any",
+        "LocalPort": "Any",
+        "Program": "C:\\Program Files\\LogiOptionsPlus\\logioptionsplus_updater.exe"
+    },
+    {
+        "Name": "SSH (LAN)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "22",
+        "Program": "Any"
+    },
+    {
+        "Name": "Playarr (8790)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "8790",
+        "Program": "Any"
+    },
+    {
+        "Name": "Playarr Netplay (8791)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "8791",
+        "Program": "Any"
+    },
+    {
+        "Name": "Netbird",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "Any",
+        "LocalPort": "Any",
+        "Program": "Any"
+    },
+    {
+        "Name": "Netbird-v6",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "Any",
+        "LocalPort": "Any",
+        "Program": "Any"
+    },
+    {
+        "Name": "Mylar3 (8090)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "8090",
+        "Program": "Any"
+    },
+    {
+        "Name": "Novelarr (8792)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "8792",
+        "Program": "Any"
+    },
+    {
+        "Name": "VLC media player",
+        "Action": "Block",
+        "Profile": "Private, Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\program files (x86)\\videolan\\vlc\\vlc.exe"
+    },
+    {
+        "Name": "VLC media player",
+        "Action": "Block",
+        "Profile": "Private, Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\program files (x86)\\videolan\\vlc\\vlc.exe"
+    },
+    {
+        "Name": "Seerr (5055)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "5055",
+        "Program": "C:\\Users\\Casaca Server\\Apps\\node22\\node.exe"
+    },
+    {
+        "Name": "node.exe",
+        "Action": "Block",
+        "Profile": "Private, Public",
+        "Protocol": "TCP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\apps\\node2613\\node.exe"
+    },
+    {
+        "Name": "node.exe",
+        "Action": "Block",
+        "Profile": "Private, Public",
+        "Protocol": "UDP",
+        "LocalPort": "Any",
+        "Program": "C:\\users\\casaca server\\apps\\node2613\\node.exe"
+    },
+    {
+        "Name": "CasacaHub Caddy (80)",
+        "Action": "Allow",
+        "Profile": "Any",
+        "Protocol": "TCP",
+        "LocalPort": "80",
+        "Program": "C:\\Users\\Casaca Server\\Apps\\caddy\\caddy.exe"
     }
 ]

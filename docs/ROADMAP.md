@@ -7,7 +7,9 @@ Servidor: CASACASERVER (Windows, 192.168.0.95), serviços nativos (sem Docker).
 - [ ] Ou registrar o celular com **setup key** (não expira).
 - Instalação do app NetBird no Android sempre exige confirmação do usuário.
 
-## Fase 1 — Proxy reverso (base de tudo)
+## Fase 1 — Proxy reverso (base de tudo) ✅
+Feito em 2026-12-13: Caddy na porta 80. `/radarr`, `/sonarr`, `/prowlarr`, `/bazarr` (URL Base configurada) e `/qbit`. Jellyfin, Seerr, Aurral, Playarr, Novelarr, Mylar3 e slskd seguem nas portas próprias (sem suporte a prefixo ou quebraria clientes).
+
 - [ ] Caddy como serviço do Windows, um endereço só: `/radarr`, `/sonarr`, `/prowlarr`, `/bazarr`, `/seerr`, `/jellyfin`, `/playarr`…
 - [ ] Configurar "URL Base" em cada *arr (Settings → General).
 - [ ] Remover/ajustar cabeçalhos `X-Frame-Options` / CSP para permitir iframe do hub.
@@ -37,10 +39,10 @@ Manifesto único dos serviços: [installer/services.json](../installer/services.
 - PWA instalável + APK via Capacitor.
 - Ao assistir, abrir o app oficial do Jellyfin por deep link.
 
-## Transversal — Modo offline
-A UI, os players de mídia e os leitores de livros/HQ precisam funcionar **sem internet** para conteúdo já baixado:
+## Modo offline (só no APK)
+Só o **app Android** precisa funcionar sem internet; o hub no navegador pode depender da conexão. No APK, a UI, os players de mídia, os leitores de livros/HQ e os emuladores funcionam **sem internet** para conteúdo já baixado:
 - Service Worker com cache do app shell (UI abre offline).
-- Downloads guardados no aparelho (IndexedDB/OPFS no PWA; Filesystem do Capacitor no APK).
+- Downloads guardados no aparelho (Filesystem do Capacitor).
 - Catálogo local do que foi baixado + progresso de leitura/reprodução, sincronizado quando voltar a conexão.
 - Emuladores de ROM (EmulatorJS do Playarr): núcleos, BIOS e ROMs baixados ficam no aparelho; jogo baixado roda offline (saves locais, sincronizados depois). Netplay obviamente exige rede.
 - Leitores embutidos: EPUB (epub.js/foliate-js), CBZ/CBR (HQ), PDF (pdf.js); player de áudio/vídeo HTML5 para arquivos locais.

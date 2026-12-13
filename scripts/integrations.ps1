@@ -33,6 +33,8 @@ function Api($svc, $path, $method = 'Get', $body) {
 
 # --- Prowlarr -> Radarr/Sonarr ---
 Write-Output 'Prowlarr -> Radarr/Sonarr'
+$pUrl = "http://localhost:9696$(ArrBase Prowlarr)"
+$synced = $false
 try {
   $apps = @(Api Prowlarr '/api/v1/applications' | ForEach-Object { $_ })
   foreach ($a in 'Radarr', 'Sonarr') {
@@ -44,7 +46,7 @@ try {
         $s = Api Prowlarr '/api/v1/applications/schema' | ForEach-Object { $_ } | Where-Object { $_.implementation -eq $a } | Select-Object -First 1
         $s.name = $a; $s.syncLevel = 'fullSync'
         foreach ($f in $s.fields) {
-          switch ($f.name) { 'prowlarrUrl' { $f.value = 'http://localhost:9696' } 'baseUrl' { $f.value = $want } 'apiKey' { $f.value = $key[$a] } }
+          switch ($f.name) { 'prowlarrUrl' { $f.value = $pUrl } 'baseUrl' { $f.value = $want } 'apiKey' { $f.value = $key[$a] } }
         }
         Api Prowlarr '/api/v1/applications' 'Post' $s | Out-Null; Done "$a adicionado ao Prowlarr"
       }
@@ -55,14 +57,39 @@ try {
     # a API devolve a chave mascarada (********): usa o botão "Test" do Prowlarr
     try { Api Prowlarr '/api/v1/applications/test' 'Post' $app | Out-Null } catch { $issues += 'teste de conexão falhou (chave?)' }
     if ($f.baseUrl.value -ne $want) { $issues += "endereço ($($f.baseUrl.value))" }
+    if ($f.prowlarrUrl.value -ne $pUrl) { $issues += "endereço do Prowlarr ($($f.prowlarrUrl.value))" }
     if (-not $issues) { Ok $a; continue }
     Bad "${a} no Prowlarr: $($issues -join ', ')"
     if ($Fix) {
-      $f.apiKey.value = $key[$a]; $f.baseUrl.value = $want
+      $f.apiKey.value = $key[$a]; $f.baseUrl.value = $want; $f.prowlarrUrl.value = $pUrl
       Api Prowlarr "/api/v1/applications/$($app.id)" 'Put' $app | Out-Null; Done "$a atualizado no Prowlarr"
+      $synced = $true
     }
   }
+  # reenvia os indexadores para Radarr/Sonarr com o endereço novo do Prowlarr
+  if ($synced) { Api Prowlarr '/api/v1/command' 'Post' @{ name = 'ApplicationIndexerSync' } | Out-Null; Done 'sincronização de indexadores disparada' }
 } catch { Bad "Prowlarr: $($_.Exception.Message)" }
+
+# --- indexadores dentro de Radarr/Sonarr apontando para o endereço atual do Prowlarr ---
+Write-Output 'Indexadores (Radarr/Sonarr -> Prowlarr)'
+foreach ($a in 'Radarr', 'Sonarr') {
+  try {
+    $old = @(Api $a '/api/v3/indexer' | ForEach-Object { $_ } | Where-Object {
+      $u = ($_.fields | Where-Object name -eq 'baseUrl').value
+      $u -match '^http://localhost:9696/' -and -not $u.StartsWith("$pUrl/") })
+    if (-not $old) { Ok "${a}: indexadores no endereço certo"; continue }
+    Bad "${a}: $($old.Count) indexador(es) com endereço antigo do Prowlarr"
+    if ($Fix) {
+      foreach ($ix in $old) {
+        $f = $ix.fields | Where-Object name -eq 'baseUrl'
+        if ($f.value -match '/(\d+/)$') { $f.value = "$pUrl/$($matches[1])" }
+        # forceSave: salva mesmo se o teste do indexador falhar (indexador fora do ar)
+        Api $a "/api/v3/indexer/$($ix.id)?forceSave=true" 'Put' $ix | Out-Null
+      }
+      Done "${a}: $($old.Count) indexador(es) corrigido(s)"
+    }
+  } catch { Bad "${a} indexadores: $($_.Exception.Message)" }
+}
 
 # --- Radarr/Sonarr -> qBittorrent ---
 Write-Output 'Radarr/Sonarr -> qBittorrent'
@@ -84,11 +111,12 @@ try {
     $list = @($s.($a.ToLower()))
     if (-not $list) { Bad "Seerr sem $a configurado (configure em Settings > Services)"; continue }
     foreach ($e in $list) {
-      if ($e.apiKey -eq $key[$a] -and [int]$e.port -eq $port[$a]) { Ok "Seerr -> $($e.name)"; continue }
-      Bad "Seerr -> $($e.name): chave ou porta diferente"
+      if ($e.apiKey -eq $key[$a] -and [int]$e.port -eq $port[$a] -and "$($e.baseUrl)" -eq (ArrBase $a)) { Ok "Seerr -> $($e.name)"; continue }
+      Bad "Seerr -> $($e.name): chave, porta ou endereço base diferente"
       if ($Fix) {
         $e.apiKey = $key[$a]; $e.port = $port[$a]; $e.baseUrl = ArrBase $a
-        Invoke-RestMethod "http://127.0.0.1:5055/api/v1/settings/$($a.ToLower())/$($e.id)" -Method Put -Headers $sh -ContentType 'application/json' -Body ($e | ConvertTo-Json -Depth 10) | Out-Null
+        $sid = $e.id; $body = $e | Select-Object * -ExcludeProperty id   # o Seerr recusa 'id' no corpo
+        Invoke-RestMethod "http://127.0.0.1:5055/api/v1/settings/$($a.ToLower())/$sid" -Method Put -Headers $sh -ContentType 'application/json' -Body ($body | ConvertTo-Json -Depth 10) | Out-Null
         Done "Seerr -> $($e.name) atualizado"
       }
     }
@@ -105,20 +133,56 @@ try {
 
 # --- Bazarr -> Radarr/Sonarr ---
 Write-Output 'Bazarr -> Radarr/Sonarr'
+function YSection($y, $name) { if ($y -match "(?ms)^$($name):\r?\n(.*?)(?=^\S)") { $matches[1] } else { '' } }
+function YVal($sec, $k) { if ($sec -match "(?m)^\s+$($k):\s*'?([^'\r\n]*)'?") { $matches[1].Trim() } else { '' } }
 try {
   $y = Get-Content $Bazarr -Raw
-  $bk = if ($y -match "(?ms)^auth:.*?\n\s+apikey:\s*'?([0-9a-f]+)") { $matches[1] }
+  $bk = YVal (YSection $y 'auth') 'apikey'
+  $bBase = YVal (YSection $y 'general') 'base_url'
   foreach ($a in 'Radarr', 'Sonarr') {
-    $lc = $a.ToLower()
-    $cur = if ($y -match "(?ms)^$($lc):.*?\n\s+apikey:\s*'?([0-9a-f]*)") { $matches[1] }
-    if ($cur -eq $key[$a]) { Ok "Bazarr -> $a"; continue }
-    Bad "Bazarr -> ${a}: chave diferente"
+    $lc = $a.ToLower(); $sec = YSection $y $lc
+    $issues = @(); $form = @{}
+    if ((YVal $sec 'apikey') -ne $key[$a]) { $issues += 'chave'; $form["settings-$lc-apikey"] = $key[$a] }
+    if ((YVal $sec 'base_url') -ne (ArrBase $a)) { $issues += 'endereço base'; $form["settings-$lc-base_url"] = (ArrBase $a) }
+    if (-not $issues) { Ok "Bazarr -> $a"; continue }
+    Bad "Bazarr -> ${a}: $($issues -join ', ')"
     if ($Fix -and $bk) {
-      Invoke-RestMethod "http://127.0.0.1:6767/api/system/settings" -Method Post -Headers @{ 'X-API-KEY' = $bk } -Body @{ "settings-$lc-apikey" = $key[$a] } | Out-Null
+      Invoke-RestMethod "http://127.0.0.1:6767$bBase/api/system/settings" -Method Post -Headers @{ 'X-API-KEY' = $bk } -Body $form | Out-Null
       Done "Bazarr -> $a atualizado"
     }
   }
 } catch { Bad "Bazarr: $($_.Exception.Message)" }
+
+# --- Playarr/Novelarr -> Prowlarr ---
+Write-Output 'Playarr/Novelarr -> Prowlarr'
+$py = Get-ChildItem "$env:LOCALAPPDATA\Python\pythoncore-*\python.exe" -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+$readKv = @'
+import sqlite3, sys, json
+c = sqlite3.connect(f"file:{sys.argv[1]}?mode=ro&immutable=1", uri=True)
+print(json.dumps(dict(c.execute("select key, value from settings where key = 'api.key'").fetchall())))
+'@
+$kvFile = Join-Path $env:TEMP 'casacahub-kv.py'; Set-Content $kvFile $readKv -Encoding utf8
+foreach ($app in @(
+    @{ n = 'Playarr';  db = 'C:\Users\Casaca Server\Apps\Playarr\data\playarr.db'; port = 8790; embed = $false; host = 'localhost' },
+    @{ n = 'Novelarr'; db = 'C:\CASACASERVER\Novelarr\data\novelarr.db';            port = 8792; embed = $true;  host = '127.0.0.1' })) {
+  try {
+    if (-not (Test-Path $app.db)) { continue }
+    $kv = (& $py -I $kvFile $app.db) | ConvertFrom-Json
+    $cur = Invoke-RestMethod "http://127.0.0.1:$($app.port)/api/settings" -Headers @{ 'X-Api-Key' = $kv.'api.key' }
+    if ($cur.values) { $cur = $cur.values }
+    $purl = "$($cur.'prowlarr.url')"
+    $want = "http://$($app.host):9696$(ArrBase Prowlarr)"
+    if ($purl.TrimEnd('/') -eq $want) { Ok "$($app.n) -> Prowlarr"; continue }
+    Bad "$($app.n) -> Prowlarr: endereço $purl (esperado $want)"
+    if ($Fix) {
+      $vals = @{ 'prowlarr.url' = $want }
+      $body = if ($app.embed) { @{ values = $vals } } else { $vals }
+      Invoke-RestMethod "http://127.0.0.1:$($app.port)/api/settings" -Method Put -Headers @{ 'X-Api-Key' = $kv.'api.key' } -ContentType 'application/json' -Body ($body | ConvertTo-Json) | Out-Null
+      Done "$($app.n) -> Prowlarr atualizado"
+    }
+  } catch { Bad "$($app.n): $($_.Exception.Message)" }
+}
+Remove-Item $kvFile -ErrorAction SilentlyContinue
 
 Write-Output ''
 if ($script:bad) { Write-Output ("$($script:bad) problema(s)." + $(if (-not $Fix) { ' Rode com -Fix para corrigir.' } else { '' })); exit 1 }

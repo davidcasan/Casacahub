@@ -1,14 +1,17 @@
-# CasacaHub — proxy reverso: tudo num endereço só.
-# Em cada *arr, definir Settings → General → URL Base igual ao prefixo abaixo.
+# CasacaHub - proxy reverso: tudo num endereço só (http://<servidor>/...).
+# Radarr/Sonarr/Prowlarr/Bazarr têm URL Base igual ao prefixo (não remover o prefixo).
+# Jellyfin, Seerr, Aurral, Playarr e Novelarr não aceitam prefixo sem quebrar clientes:
+# continuam nas portas próprias e a página inicial aponta para elas.
 {
 	admin off
+	auto_https off
 }
 
 :80 {
-	# Permite que o hub embuta as UIs em iframe (mesma origem)
+	# Permite que o hub embuta as UIs em iframe
 	header {
 		-X-Frame-Options
-		Content-Security-Policy "frame-ancestors 'self'"
+		Content-Security-Policy "frame-ancestors 'self' http://*:*"
 	}
 
 	handle /radarr* {
@@ -23,20 +26,9 @@
 	handle /bazarr* {
 		reverse_proxy 127.0.0.1:6767
 	}
-	handle /seerr* {
-		reverse_proxy 127.0.0.1:5055
-	}
-	handle /jellyfin* {
-		reverse_proxy 127.0.0.1:8096
-	}
-	handle /novelarr* {
-		reverse_proxy 127.0.0.1:8792
-	}
-	handle /playarr* {
-		reverse_proxy 127.0.0.1:8790
-	}
 
-	# qBittorrent não tem URL base: remove o prefixo
+	# qBittorrent não tem URL base: remove o prefixo e esconde a origem (proteção CSRF dele)
+	redir /qbit /qbit/
 	handle_path /qbit/* {
 		reverse_proxy 127.0.0.1:8080 {
 			header_up Host 127.0.0.1:8080
@@ -45,9 +37,9 @@
 		}
 	}
 
-	# Hub (UI própria)
+	# Página inicial (o hub da fase 3 entra aqui)
 	handle {
-		root * ../../hub/dist
+		root * "{$CASACAHUB_HUB}"
 		try_files {path} /index.html
 		file_server
 	}
