@@ -42,6 +42,7 @@ A UI, os players de mídia e os leitores de livros/HQ precisam funcionar **sem i
 - Service Worker com cache do app shell (UI abre offline).
 - Downloads guardados no aparelho (IndexedDB/OPFS no PWA; Filesystem do Capacitor no APK).
 - Catálogo local do que foi baixado + progresso de leitura/reprodução, sincronizado quando voltar a conexão.
+- Emuladores de ROM (EmulatorJS do Playarr): núcleos, BIOS e ROMs baixados ficam no aparelho; jogo baixado roda offline (saves locais, sincronizados depois). Netplay obviamente exige rede.
 - Leitores embutidos: EPUB (epub.js/foliate-js), CBZ/CBR (HQ), PDF (pdf.js); player de áudio/vídeo HTML5 para arquivos locais.
 
 ## Transversal — Verificação de atualizações

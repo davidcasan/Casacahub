@@ -1,4 +1,4 @@
-<#
+﻿<#
   Verificação diária de atualizações dos projetos originais.
   Compara a última release/tag/commit no GitHub com o estado salvo e grava
   data\updates.json (lido pelo widget do hub). Opcional: -NotifyUrl (ntfy/webhook).
