@@ -5,6 +5,7 @@ import asyncio
 import json
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 import httpx
 from fastapi import Body, Depends, FastAPI, HTTPException, Request, Response
@@ -201,7 +202,8 @@ async def api_request_action(req_id: int, action: str, _: Me = Depends(require_a
 
 @app.get("/api/search")
 async def api_search(q: str, me: Me = Depends(current_user)):
-    d = await get_json(f"{SEERR}/search", seerr_headers(), {"query": q, "page": 1, "language": "pt-BR"})
+    # o Seerr recusa espaço codificado como "+": precisa ser %20
+    d = await get_json(f"{SEERR}/search?query={quote(q, safe='')}&page=1&language=pt-BR", seerr_headers())
     out = []
     for x in d.get("results", []):
         if x.get("mediaType") not in ("movie", "tv"):
@@ -215,6 +217,21 @@ async def api_search(q: str, me: Me = Depends(current_user)):
     return out
 
 
+@app.get("/api/tv/{tmdb_id}")
+async def api_tv(tmdb_id: int, me: Me = Depends(current_user)):
+    """Temporadas de uma série e o que já existe/foi pedido de cada uma."""
+    d = await get_json(f"{SEERR}/tv/{tmdb_id}", seerr_headers(), {"language": "pt-BR"})
+    info = d.get("mediaInfo") or {}
+    have = {s["seasonNumber"]: MEDIA_STATUS.get(s.get("status"), "") for s in info.get("seasons", [])}
+    for r in info.get("requests", []):
+        if r.get("status") in (1, 2):
+            for s in r.get("seasons", []):
+                have.setdefault(s["seasonNumber"], "pedido")
+    return [{"number": s["seasonNumber"], "name": s.get("name") or f"Temporada {s['seasonNumber']}",
+             "episodes": s.get("episodeCount"), "status": have.get(s["seasonNumber"], "")}
+            for s in d.get("seasons", []) if s.get("seasonNumber", 0) > 0]
+
+
 @app.post("/api/request")
 async def api_make_request(body: dict = Body(...), me: Me = Depends(current_user)):
     uid = await seerr_user_id(me)
@@ -222,7 +239,8 @@ async def api_make_request(body: dict = Body(...), me: Me = Depends(current_user
         raise HTTPException(400, "Sua conta ainda não existe no Seerr")
     payload: dict[str, Any] = {"mediaType": body["type"], "mediaId": int(body["tmdbId"])}
     if body["type"] == "tv":
-        payload["seasons"] = "all"
+        seasons = body.get("seasons")
+        payload["seasons"] = [int(s) for s in seasons] if seasons else "all"
     r = await http.post(f"{SEERR}/request", headers=seerr_headers(uid), json=payload)
     if r.status_code >= 300:
         raise HTTPException(r.status_code, (r.json() or {}).get("message", "Seerr recusou o pedido"))
@@ -274,6 +292,57 @@ async def api_subtitles(_: Me = Depends(require_admin)):
     except Exception:
         return {"movies": None, "episodes": None}
     return {"movies": d.get("movies"), "episodes": d.get("episodes")}
+
+
+# ------------------------------------------------------------------ Playarr e Novelarr
+PLAYARR = f"{LOCAL}:8790"
+NOVELARR = f"{LOCAL}:8792"
+
+
+@app.get("/api/games/recent")
+async def games_recent(me: Me = Depends(current_user)):
+    d = await get_json(f"{PLAYARR}/api/library", {"X-Api-Key": config.playarr_key()})
+    games = sorted((g for g in d.get("games", []) if g.get("game")), key=lambda g: g["id"], reverse=True)
+    seen, out = set(), []
+    for g in games:
+        gm = g["game"]
+        if gm["id"] in seen:
+            continue
+        seen.add(gm["id"])
+        out.append({"id": gm["id"], "name": gm.get("name") or g.get("folder"), "cover": gm.get("cover"),
+                    "year": (gm.get("release_date") or "")[:4], "status": gm.get("status")})
+    return out[:18]
+
+
+@app.get("/api/books/recent")
+async def books_recent(me: Me = Depends(current_user)):
+    h = {"X-Api-Key": config.novelarr_key()}
+    books, comics = await asyncio.gather(get_json(f"{NOVELARR}/api/books", h), get_json(f"{NOVELARR}/api/library", h))
+    bl = sorted(books.get("books", []), key=lambda b: b.get("added") or 0, reverse=True)[:12]
+    out = [{"kind": "livro", "title": b["title"], "author": b.get("author"),
+            "cover": f"/api/novelarr/cover?path={quote(b['path'])}&v={b.get('cover_v', 0)}" if b.get("cover") else None}
+           for b in bl]
+    for c in [c for c in comics if c.get("in_library")][:8]:
+        cov = c.get("cover")
+        out.append({"kind": "HQ", "title": c["name"], "author": c.get("publisher"),
+                    "cover": cov if cov and cov.startswith("http") else f"/api/novelarr/series/{c['id']}/cover"})
+    return out
+
+
+@app.get("/api/novelarr/cover")
+async def novelarr_cover(path: str, me: Me = Depends(current_user)):
+    r = await http.get(f"{NOVELARR}/api/books/cover", params={"path": path}, headers={"X-Api-Key": config.novelarr_key()})
+    if r.status_code != 200:
+        raise HTTPException(404)
+    return Response(r.content, media_type=r.headers.get("content-type", "image/jpeg"), headers={"Cache-Control": "public, max-age=86400"})
+
+
+@app.get("/api/novelarr/series/{series_id}/cover")
+async def novelarr_series_cover(series_id: str, me: Me = Depends(current_user)):
+    r = await http.get(f"{NOVELARR}/api/series/{series_id}/cover", headers={"X-Api-Key": config.novelarr_key()})
+    if r.status_code != 200:
+        raise HTTPException(404)
+    return Response(r.content, media_type=r.headers.get("content-type", "image/jpeg"), headers={"Cache-Control": "public, max-age=86400"})
 
 
 # ------------------------------------------------------------------ frontend

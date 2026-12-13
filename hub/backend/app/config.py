@@ -89,6 +89,25 @@ def seerr_key() -> str: return _seerr_settings().get("main", {}).get("apiKey", "
 def jellyfin_admin_key() -> str: return _seerr_settings().get("jellyfin", {}).get("apiKey", "")
 
 
+def _sqlite_setting(db: Path, key: str) -> str:
+    import sqlite3
+    # immutable: só leitura, sem criar -wal/-shm; a chave de API não muda com o app rodando
+    c = sqlite3.connect(f"file:{db}?mode=ro&immutable=1", uri=True)
+    try:
+        row = c.execute("select value from settings where key = ?", (key,)).fetchone()
+        return row[0] if row else ""
+    finally:
+        c.close()
+
+
+def playarr_key() -> str:
+    return _cached("playarr", lambda: _sqlite_setting(APPS / "Playarr" / "data" / "playarr.db", "api.key"), 600)
+
+
+def novelarr_key() -> str:
+    return _cached("novelarr", lambda: _sqlite_setting(Path(r"C:\CASACASERVER\Novelarr\data\novelarr.db"), "api.key"), 600)
+
+
 def bazarr_key() -> str:
     def read():
         y = Path(r"C:\ProgramData\Bazarr\config\config.yaml").read_text("utf-8")

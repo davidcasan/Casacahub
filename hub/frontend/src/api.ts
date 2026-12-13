@@ -95,3 +95,20 @@ export function jellyfinItemUrl(id: string): string {
 }
 
 export const tmdbImg = (path: string | null, w = 300) => (path ? `https://image.tmdb.org/t/p/w${w}${path}` : null)
+
+export type Game = { id: number; name: string; cover: string | null; year: string; status: string | null }
+export type Book = { kind: 'livro' | 'HQ'; title: string; author: string | null; cover: string | null }
+export type Season = { number: number; name: string; episodes: number | null; status: string }
+
+export const isAndroid = () => /Android/i.test(navigator.userAgent)
+
+/**
+ * Abre o app oficial do Jellyfin no Android (se não estiver instalado, cai no site).
+ * O app não aceita link direto para um item: ele abre na tela inicial do servidor.
+ */
+export function jellyfinAppUrl(itemId: string): string {
+  const fallback = encodeURIComponent(jellyfinItemUrl(itemId))
+  return `intent://#Intent;package=org.jellyfin.mobile;S.browser_fallback_url=${fallback};end`
+}
+
+export const portUrl = (port: number) => `${location.protocol}//${location.hostname}:${port}/`

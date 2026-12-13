@@ -1,16 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowUpCircle, Check, Download, Subtitles, X } from 'lucide-react'
+import { ArrowUpCircle, Check, Download, Globe, Play, Subtitles, X } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  api, jellyfinItemUrl, serviceUrl, tmdbImg,
-  type JfItem, type Me, type QueueItem, type Req, type Service, type Update,
+  api, isAndroid, jellyfinAppUrl, jellyfinItemUrl, portUrl, serviceUrl, tmdbImg,
+  type Book, type Game, type JfItem, type Me, type QueueItem, type Req, type Service, type Update,
 } from '../api'
+import { Sheet } from '../components/Sheet'
 import { Bar, Card, Empty, Pill, Poster, Section } from '../components/ui'
 
 export default function Home({ me }: { me: Me }) {
   return (
     <div className="space-y-10">
       <MediaRows />
+      <GamesRow />
+      <BooksRow />
       <div className="grid gap-10 lg:grid-cols-2">
         <Requests me={me} />
         {me.isAdmin ? <Queue /> : <QuickLinks />}
@@ -27,17 +31,82 @@ export default function Home({ me }: { me: Me }) {
 }
 
 function Row({ items }: { items: JfItem[] }) {
+  const [open, setOpen] = useState<JfItem | null>(null)
+  // No Android, oferece o app oficial (toca melhor: formatos, legendas, segundo plano).
+  const pick = (i: JfItem) => (isAndroid() ? setOpen(i) : window.open(jellyfinItemUrl(i.id), '_blank', 'noreferrer'))
+  return (
+    <>
+      <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
+        {items.map((i) => (
+          <button key={i.id} onClick={() => pick(i)} className="w-28 shrink-0 text-left sm:w-32">
+            <Poster src={i.image + '?w=300'} alt={i.name} />
+            {i.progress ? <Bar value={i.progress} className="mt-1" /> : null}
+            <p className="mt-1.5 truncate text-sm">{i.series ?? i.name}</p>
+            <p className="truncate text-xs text-slate-500">{i.series ? i.name : i.year}</p>
+          </button>
+        ))}
+      </div>
+      <Sheet open={!!open} onClose={() => setOpen(null)}>
+        {open && (
+          <div className="flex gap-4">
+            <Poster src={open.image + '?w=300'} alt={open.name} className="!w-24 shrink-0" />
+            <div className="min-w-0 flex-1 space-y-3">
+              <div>
+                <p className="font-semibold">{open.series ?? open.name}</p>
+                <p className="text-sm text-slate-400">{open.series ? open.name : open.year}</p>
+              </div>
+              <a href={jellyfinAppUrl(open.id)}
+                className="flex items-center justify-center gap-2 rounded-lg bg-brand-500 py-2 text-sm font-medium text-ink-950 hover:bg-brand-400">
+                <Play className="size-4" /> Abrir no app Jellyfin
+              </a>
+              <a href={jellyfinItemUrl(open.id)} target="_blank" rel="noreferrer"
+                className="flex items-center justify-center gap-2 rounded-lg border border-ink-600 py-2 text-sm hover:bg-ink-700">
+                <Globe className="size-4" /> Abrir no navegador
+              </a>
+              <p className="text-xs text-slate-500">O app abre na tela inicial do Jellyfin; ele não aceita abrir direto neste item.</p>
+            </div>
+          </div>
+        )}
+      </Sheet>
+    </>
+  )
+}
+
+function CoverRow({ items }: { items: { key: string; title: string; sub?: string | null; cover: string | null; href: string }[] }) {
   return (
     <div className="no-scrollbar -mx-4 flex gap-3 overflow-x-auto px-4 pb-1">
       {items.map((i) => (
-        <a key={i.id} href={jellyfinItemUrl(i.id)} target="_blank" rel="noreferrer" className="w-28 shrink-0 sm:w-32">
-          <Poster src={i.image + '?w=300'} alt={i.name} />
-          {i.progress ? <Bar value={i.progress} className="mt-1" /> : null}
-          <p className="mt-1.5 truncate text-sm">{i.series ?? i.name}</p>
-          <p className="truncate text-xs text-slate-500">{i.series ? i.name : i.year}</p>
+        <a key={i.key} href={i.href} target="_blank" rel="noreferrer" className="w-28 shrink-0 sm:w-32">
+          <Poster src={i.cover} alt={i.title} />
+          <p className="mt-1.5 truncate text-sm">{i.title}</p>
+          <p className="truncate text-xs text-slate-500">{i.sub}</p>
         </a>
       ))}
     </div>
+  )
+}
+
+function GamesRow() {
+  const q = useQuery({ queryKey: ['games'], queryFn: () => api<Game[]>('/games/recent') })
+  if (q.isError || (q.data && !q.data.length)) return null
+  return (
+    <Section title="Jogos" action={<a href={portUrl(8790)} target="_blank" rel="noreferrer" className="text-sm text-brand-400 hover:text-brand-300">Playarr</a>}>
+      {q.data ? (
+        <CoverRow items={q.data.map((g) => ({ key: String(g.id), title: g.name, sub: g.year, cover: g.cover, href: portUrl(8790) }))} />
+      ) : <div className="h-52 animate-pulse rounded-xl bg-ink-800" />}
+    </Section>
+  )
+}
+
+function BooksRow() {
+  const q = useQuery({ queryKey: ['books'], queryFn: () => api<Book[]>('/books/recent') })
+  if (q.isError || (q.data && !q.data.length)) return null
+  return (
+    <Section title="Livros e HQ" action={<a href={portUrl(8792)} target="_blank" rel="noreferrer" className="text-sm text-brand-400 hover:text-brand-300">Novelarr</a>}>
+      {q.data ? (
+        <CoverRow items={q.data.map((b, n) => ({ key: `${b.kind}${n}`, title: b.title, sub: b.kind === 'HQ' ? 'HQ' : b.author, cover: b.cover, href: portUrl(8792) }))} />
+      ) : <div className="h-52 animate-pulse rounded-xl bg-ink-800" />}
+    </Section>
   )
 }
 
