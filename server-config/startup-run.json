@@ -1,0 +1,17 @@
+﻿{
+    "Mozilla-Firefox-308046B0AF4A39CB":  "\"C:\\Program Files\\Mozilla Firefox\\firefox.exe\" -os-autostart",
+    "JellyfinTray":  "C:\\Program Files\\Jellyfin\\Server\\jellyfin-windows-tray\\Jellyfin.Windows.Tray.exe",
+    "qBittorrent":  "\"C:\\Program Files\\qBittorrent\\qbittorrent.exe\" \"--profile=\" \"--configuration=\"",
+    "netbird":  "\"C:\\Program Files\\Netbird\\netbird-ui.exe\"",
+    "Prowlarr":  "\"C:\\Users\\Casaca Server\\Apps\\Prowlarr\\Prowlarr.exe\" -nobrowser -data=C:\\ProgramData\\Prowlarr",
+    "Radarr":  "\"C:\\Users\\Casaca Server\\Apps\\Radarr\\Radarr.exe\" -nobrowser -data=C:\\ProgramData\\Radarr",
+    "Sonarr":  "\"C:\\Users\\Casaca Server\\Apps\\Sonarr\\Sonarr.exe\" -nobrowser -data=C:\\ProgramData\\Sonarr",
+    "Seerr":  "wscript.exe \"C:\\Users\\Casaca Server\\Apps\\Seerr-start.vbs\"",
+    "FlareSolverr":  "wscript.exe \"C:\\Users\\Casaca Server\\Apps\\FlareSolverr-start.vbs\"",
+    "Bazarr":  "wscript.exe \"C:\\Users\\Casaca Server\\Apps\\Bazarr-start.vbs\"",
+    "slskd":  "wscript.exe \"C:\\Users\\Casaca Server\\Apps\\slskd-start.vbs\"",
+    "Aurral":  "wscript.exe \"C:\\Users\\Casaca Server\\Apps\\Aurral-start.vbs\"",
+    "Playarr":  "wscript.exe \"C:\\Users\\Casaca Server\\Apps\\Playarr-start.vbs\"",
+    "Mylar3":  "wscript.exe \"C:\\Users\\Casaca Server\\Apps\\Mylar3-start.vbs\"",
+    "Novelarr":  "wscript.exe \"C:\\CASACASERVER\\Novelarr\\Novelarr-start.vbs\""
+}

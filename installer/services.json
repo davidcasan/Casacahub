@@ -10,8 +10,8 @@
     { "name": "qBittorrent", "port": 8080, "base": "/qbit",     "repo": "qbittorrent/qBittorrent", "versionSource": "tags" },
     { "name": "FlareSolverr","port": 8191,                      "repo": "FlareSolverr/FlareSolverr" },
     { "name": "Mylar3",      "base": "/mylar",                  "repo": "mylar3/mylar3" },
-    { "name": "slskd",       "base": "/slskd",                  "repo": "slskd/slskd" },
-    { "name": "Aurral",      "base": "/aurral",                 "repo": "lklynet/aurral", "note": "package.json sempre diz 2.0.0; versão real em release-notes/ ou tag" },
+    { "name": "slskd",       "port": 5030, "base": "/slskd",                "repo": "slskd/slskd" },
+    { "name": "Aurral",      "port": 3001, "base": "/aurral",   "repo": "lklynet/aurral", "note": "package.json sempre diz 2.0.0; versão real em release-notes/ ou tag" },
     { "name": "Novelarr",    "port": 8792, "base": "/novelarr", "repo": "davidcasan/Novelarr", "dir": "C:\\CASACASERVER\\Novelarr" },
     { "name": "EmulatorJS-Netplay",                             "repo": "EmulatorJS/EmulatorJS-Netplay", "versionSource": "branch" },
     { "name": "Playarr",     "port": 8790, "base": "/playarr",  "repo": "davidcasan/Playarr" }
