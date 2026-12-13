@@ -46,7 +46,9 @@ New-Item -ItemType Directory -Force $work, $Dest | Out-Null
 $log = Join-Path $work 'backup.log'
 function Log($m) { $l = "$(Get-Date -Format s) $m"; Write-Output $l; Add-Content $log $l }
 
-$py = (Get-Command python -ErrorAction SilentlyContinue).Source
+# Prefere o python.exe real (o atalho de WindowsApps cria um processo filho)
+$py = Get-ChildItem "$env:LOCALAPPDATA\Python\pythoncore-*\python.exe" -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+if (-not $py) { $py = (Get-Command python -ErrorAction SilentlyContinue).Source }
 if (-not $py) { $py = (Get-Command py -ErrorAction SilentlyContinue).Source }
 $sqliteCopy = @'
 import sqlite3, sys
@@ -78,8 +80,10 @@ foreach ($t in $targets) {
         $dst = Join-Path $to $rel
         New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
         Remove-Item $dst -Force -ErrorAction SilentlyContinue
-        & $py -I $sqliteScript $_.FullName $dst 2>&1 | Out-Null
-        if ($LASTEXITCODE -ne 0) { Log "AVISO sqlite $($t.name)\${rel} - backup online falhou, ficou a cópia de arquivo"; Copy-Item $_.FullName $dst -Force -ErrorAction SilentlyContinue }
+        # Limite de 120 s: alguns apps (ex.: Aurral server-owner.sqlite) seguram trava exclusiva
+        $pr = Start-Process $py -ArgumentList '-I', "`"$sqliteScript`"", "`"$($_.FullName)`"", "`"$dst`"" -WindowStyle Hidden -PassThru
+        if (-not $pr.WaitForExit(120000)) { $pr | Stop-Process -Force; Get-CimInstance Win32_Process -Filter "ParentProcessId=$($pr.Id)" | ForEach-Object { Stop-Process -Id $_.ProcessId -Force } }
+        if (-not $pr.HasExited -or $pr.ExitCode -ne 0) { Log "AVISO sqlite $($t.name)\${rel} - backup online falhou, ficou a cópia de arquivo"; Copy-Item $_.FullName $dst -Force -ErrorAction SilentlyContinue }
       }
   }
   Log "OK $($t.name)"
