@@ -126,6 +126,20 @@ def _fail(svc: str, why: str, port: int, nxt: str, request: Request) -> HTMLResp
     return _page(svc, f"console.warn({json.dumps(why)});location.replace({json.dumps(url)})")
 
 
+# Qualidade padrão do Jellyfin neste aparelho: Full HD (10 Mbps é o menor bitrate que o Jellyfin ainda
+# entrega em 1080p; arquivos mais leves tocam direto). Gravado uma vez só por aparelho (marca
+# casacahub-qualidade), para que a escolha que a pessoa fizer depois no player continue valendo.
+# Chaves do jellyfin-web (appSettings): maxbitrate-Video-<na rede?> e enableautobitratebitrate-Video-<na rede?>.
+JF_QUALITY_BPS = 10_000_000
+JF_QUALITY_JS = (
+    "if(!localStorage.getItem('casacahub-qualidade')){"
+    "['true','false'].forEach(function(n){"
+    f"localStorage.setItem('maxbitrate-Video-'+n,'{JF_QUALITY_BPS}');"
+    "localStorage.setItem('enableautobitratebitrate-Video-'+n,'false')});"
+    f"localStorage.setItem('casacahub-qualidade','{JF_QUALITY_BPS}')}}"
+)
+
+
 async def storage_login(svc: str, me: Me, request: Request, nxt: str) -> Response:
     """Roda na origem do serviço (porta de embutir): grava o acesso no localStorage e segue."""
     nxt = _safe_next(nxt)
@@ -141,6 +155,7 @@ async def storage_login(svc: str, me: Me, request: Request, nxt: str) -> Respons
                 "var c={};try{c=JSON.parse(localStorage.getItem('jellyfin_credentials'))||{}}catch(e){}"
                 "c.Servers=(c.Servers||[]).filter(function(x){return x.Id!==s.Id});c.Servers.unshift(s);"
                 "localStorage.setItem('jellyfin_credentials',JSON.stringify(c));"
+                + JF_QUALITY_JS +
                 f"location.replace({json.dumps(nxt if nxt != '/' else '/web/')})")
         else:
             token = await _aurral_token(me)
