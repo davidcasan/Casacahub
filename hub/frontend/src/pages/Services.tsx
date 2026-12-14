@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
-import { ArrowLeft, ExternalLink, Maximize } from 'lucide-react'
-import { useRef } from 'react'
+import { ArrowLeft, ExternalLink, Maximize, Minimize } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { api, ssoUrl, type Service } from '../api'
 import { ServiceGrid } from '../components/ServiceGrid'
@@ -30,14 +30,21 @@ function Embedded({ s }: { s: Service }) {
     } catch { /* ignora url inválida */ }
   }
   const src = ssoUrl(s, next)
+  const [full, setFull] = useState(false)
+  useEffect(() => {
+    const on = () => setFull(document.fullscreenElement != null)
+    document.addEventListener('fullscreenchange', on)
+    return () => document.removeEventListener('fullscreenchange', on)
+  }, [])
+  const toggleFull = () => (document.fullscreenElement ? document.exitFullscreen?.() : box.current?.requestFullscreen?.())
   return (
     <div ref={box} className="fixed inset-x-0 top-14 bottom-16 flex flex-col bg-ink-900 sm:bottom-0">
       <div className="flex items-center gap-3 border-b border-ink-700 px-4 py-2 text-sm">
         <Link to="/servicos" className="flex items-center gap-1 text-slate-400 hover:text-slate-200"><ArrowLeft className="size-4" /> Serviços</Link>
         <span className="font-medium">{s.name}</span>
-        <button onClick={() => box.current?.requestFullscreen?.()} title="Tela cheia"
+        <button onClick={() => void toggleFull()} title={full ? 'Sair da tela cheia' : 'Tela cheia'}
           className="ml-auto flex items-center gap-1 text-slate-400 hover:text-slate-200">
-          <Maximize className="size-3.5" /> <span className="hidden sm:inline">Tela cheia</span>
+          {full ? <Minimize className="size-3.5" /> : <Maximize className="size-3.5" />} <span className="hidden sm:inline">{full ? 'Sair da tela cheia' : 'Tela cheia'}</span>
         </button>
         <a href={src} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-slate-400 hover:text-slate-200">
           <span className="hidden sm:inline">Nova aba</span> <ExternalLink className="size-3.5" />
