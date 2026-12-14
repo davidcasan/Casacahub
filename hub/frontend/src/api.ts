@@ -97,7 +97,7 @@ export function jellyfinItemUrl(id: string): string {
 export const tmdbImg = (path: string | null, w = 300) => (path ? `https://image.tmdb.org/t/p/w${w}${path}` : null)
 
 export type Game = { id: number; name: string; cover: string | null; year: string; status: string | null }
-export type Book = { kind: 'livro' | 'HQ'; title: string; author: string | null; cover: string | null }
+export type Book = { kind: 'livro' | 'HQ'; title: string; author: string | null; cover: string | null; href?: string }
 export type Season = { number: number; name: string; episodes: number | null; status: string }
 
 export const isAndroid = () => /Android/i.test(navigator.userAgent)

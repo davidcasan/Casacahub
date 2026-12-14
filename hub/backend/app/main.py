@@ -403,11 +403,13 @@ async def books_recent(me: Me = Depends(current_user)):
     books, comics = await asyncio.gather(get_json(f"{NOVELARR}/api/books", h), get_json(f"{NOVELARR}/api/library", h))
     bl = sorted(books.get("books", []), key=lambda b: b.get("added") or 0, reverse=True)[:12]
     out = [{"kind": "livro", "title": b["title"], "author": b.get("author"),
+            "href": f"/livro?path={quote(b['path'], safe='')}",
             "cover": f"/api/novelarr/cover?path={quote(b['path'])}&v={b.get('cover_v', 0)}" if b.get("cover") else None}
            for b in bl]
     for c in [c for c in comics if c.get("in_library")][:8]:
         cov = c.get("cover")
         out.append({"kind": "HQ", "title": c["name"], "author": c.get("publisher"),
+                    "href": f"/serie/{quote(str(c['id']), safe='')}",
                     "cover": cov if cov and cov.startswith("http") else f"/api/novelarr/series/{c['id']}/cover"})
     return out
 

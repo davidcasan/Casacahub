@@ -109,7 +109,7 @@ function BooksRows() {
   const link = <Link to={inHub('novelarr')} className="text-sm text-brand-400 hover:text-brand-300">Novelarr</Link>
   if (!q.data) return <div className="h-52 animate-pulse rounded-xl bg-ink-800" />
   const row = (kind: Book['kind']) =>
-    q.data.filter((b) => b.kind === kind).map((b, n) => ({ key: `${kind}${n}`, title: b.title, sub: b.author, cover: b.cover, href: inHub('novelarr') }))
+    q.data.filter((b) => b.kind === kind).map((b, n) => ({ key: `${kind}${n}`, title: b.title, sub: b.author, cover: b.cover, href: inHub('novelarr', b.href) }))
   const livros = row('livro'), hqs = row('HQ')
   return (
     <>
@@ -147,8 +147,8 @@ function Featured() {
     video && { label: video.type === 'Movie' ? 'Filme' : 'Série', title: video.series ?? video.name, img: video.image + '?w=500', to: jfHub(video.id) },
     album && { label: 'Álbum', title: album.name, img: album.image + '?w=500', to: jfHub(album.id) },
     pl && { label: 'Playlist', title: pl.name, img: pl.image + '?w=500', to: jfHub(pl.id) },
-    livro && { label: 'Livro', title: livro.title, img: livro.cover, to: inHub('novelarr') },
-    hq && { label: 'HQ', title: hq.title, img: hq.cover, to: inHub('novelarr') },
+    livro && { label: 'Livro', title: livro.title, img: livro.cover, to: inHub('novelarr', livro.href) },
+    hq && { label: 'HQ', title: hq.title, img: hq.cover, to: inHub('novelarr', hq.href) },
   ].filter(Boolean) as { label: string; title: string; img: string | null; to: string }[]
   if (!tiles.length) return null
   return (
