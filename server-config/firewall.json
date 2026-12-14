@@ -776,22 +776,6 @@
         "Program": "C:\\Users\\Casaca Server\\Apps\\node22\\node.exe"
     },
     {
-        "Name": "node.exe",
-        "Action": "Block",
-        "Profile": "Private, Public",
-        "Protocol": "TCP",
-        "LocalPort": "Any",
-        "Program": "C:\\users\\casaca server\\apps\\node2613\\node.exe"
-    },
-    {
-        "Name": "node.exe",
-        "Action": "Block",
-        "Profile": "Private, Public",
-        "Protocol": "UDP",
-        "LocalPort": "Any",
-        "Program": "C:\\users\\casaca server\\apps\\node2613\\node.exe"
-    },
-    {
         "Name": "CasacaHub Caddy (80)",
         "Action": "Allow",
         "Profile": "Any",
