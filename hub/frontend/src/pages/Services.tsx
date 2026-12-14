@@ -43,7 +43,7 @@ function Embedded({ s }: { s: Service }) {
           <span className="hidden sm:inline">Nova aba</span> <ExternalLink className="size-3.5" />
         </a>
       </div>
-      <iframe key={src} src={src} title={s.name} allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
+      <iframe key={src} src={src} title={s.name} allow="fullscreen *; autoplay *; encrypted-media *; picture-in-picture *; clipboard-write *"
         allowFullScreen className="w-full flex-1 border-0 bg-white" />
     </div>
   )
