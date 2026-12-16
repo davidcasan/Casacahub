@@ -17,12 +17,12 @@ export default function Home({ me }: { me: Me }) {
       <MusicRows />
       <BooksRows />
       <GamesRow />
-      <div className="grid gap-10 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
         <Requests me={me} />
         {me.isAdmin ? <Queue /> : <QuickLinks />}
       </div>
       {me.isAdmin && (
-        <div className="grid gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <SubtitlesCard />
           <UpdatesCard />
           <ServicesCard />
